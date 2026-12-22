@@ -1,0 +1,1298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>FYNOVA | AI Food Recognition & Nutrition</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Exo+2:wght@600;700&family=Manrope:wght@600;700;800&family=Sacramento&family=Sora:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@700&family=Urbanist:wght@700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+
+<style>
+:root {
+  --bg:#080808;
+  --card:#14141c;
+  --white:#f7f7fb;
+  --muted:#aaaab8;
+  --cyan:#51e8ff;
+  --purple:#b69aff;
+  --coral:#ff7c86;
+  --orange:#ffb45e;
+  --lime:#c5ff72;
+  --line:#292936;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.65;
+}
+
+a { text-decoration:none;color:inherit; }
+button { cursor:pointer;font:inherit; }
+
+.container {
+  width:min(1160px,92%);
+  margin:auto;
+}
+
+/* NAVIGATION */
+
+nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 4%;
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#080808ed;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--line);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font:700 23px 'Space Grotesk';
+}
+
+.fynova-logo {
+  width:44px;
+  height:44px;
+  object-fit:contain;
+}
+
+.navlinks {
+  display:flex;
+  gap:25px;
+  font-size:13px;
+  color:#ccc;
+}
+
+.navlinks a:hover { color:var(--cyan); }
+
+/* HERO SECTION */
+
+.hero {
+  min-height:610px;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:35px;
+  padding:75px 0;
+}
+
+.eyebrow,.section-label {
+  font:700 11px 'Exo 2';
+  letter-spacing:3px;
+  color:var(--cyan);
+}
+
+.hero h1 {
+  font:800 clamp(48px,7vw,78px)/1.08 'Sora';
+  letter-spacing:-3px;
+  margin:20px 0;
+}
+
+.gradient {
+  background:linear-gradient(100deg,var(--cyan),var(--purple),var(--coral));
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+}
+
+.script {
+  font:45px 'Sacramento';
+  color:var(--orange);
+}
+
+.hero p {
+  color:var(--muted);
+  max-width:520px;
+  margin-top:15px;
+  font-size:14px;
+}
+
+.btn {
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:30px;
+  border:0;
+  font:700 13px 'Manrope';
+  margin:15px 8px 0 0;
+  transition:.25s;
+}
+
+.btn:hover { transform:translateY(-3px); }
+
+.primary {
+  background:linear-gradient(100deg,var(--cyan),#b5f5ff);
+  color:#080808;
+}
+
+.outline {
+  border:1px solid #555;
+  background:transparent;
+  color:white;
+}
+
+/* HERO AI CORE */
+
+.hero-art {
+  min-height:430px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border:1px solid #292638;
+  border-radius:28px;
+  background:
+    radial-gradient(circle at 50% 48%,#30204b 0%,#171321 38%,#0c0c12 75%);
+}
+
+.hero-art::before {
+  content:"";
+  position:absolute;
+  width:330px;
+  height:330px;
+  border-radius:50%;
+  background:radial-gradient(circle,#9c68ff20,transparent 70%);
+  filter:blur(10px);
+}
+
+.core {
+  position:relative;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle,#211b3d,#10101a 70%);
+  border:1px solid #a88bff80;
+  box-shadow:
+    0 0 35px #986bff35,
+    inset 0 0 35px #5ce7ff18;
+  animation:coreFloat 5s ease-in-out infinite;
+  z-index:2;
+}
+
+.core-ring {
+  position:absolute;
+  inset:-18px;
+  border:1px solid #51e8ff80;
+  border-radius:50%;
+  animation:rotateRing 12s linear infinite;
+}
+
+.core-ring::before,
+.core-ring::after {
+  content:"";
+  position:absolute;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 15px var(--cyan);
+}
+
+.core-ring::before { top:25px;left:30px; }
+.core-ring::after { bottom:25px;right:30px; }
+
+.core-ring.second {
+  inset:-35px;
+  border-color:#b69aff65;
+  border-style:dashed;
+  animation:rotateRing 20s linear infinite reverse;
+}
+
+.core-inner {
+  width:155px;
+  height:155px;
+  border:1px solid #51e8ff75;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:5px;
+  position:relative;
+  overflow:hidden;
+  background:#121222;
+}
+
+.core-inner::after {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  height:2px;
+  top:10%;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  box-shadow:0 0 14px var(--cyan);
+  animation:scan 3s ease-in-out infinite;
+}
+
+.core-icon {
+  font-size:38px;
+  color:var(--cyan);
+  text-shadow:0 0 20px var(--cyan);
+}
+
+.core-title {
+  font:800 26px 'Space Grotesk';
+  letter-spacing:3px;
+}
+
+.core-caption {
+  font:700 8px 'Exo 2';
+  color:var(--purple);
+  letter-spacing:2px;
+}
+
+@keyframes rotateRing {
+  to { transform:rotate(360deg); }
+}
+
+@keyframes scan {
+  0% { top:10%; }
+  50% { top:90%; }
+  100% { top:10%; }
+}
+
+@keyframes coreFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-10px); }
+}
+
+/* FLOATING PANELS */
+
+.float-panel {
+  position:absolute;
+  z-index:3;
+  background:#171722eF;
+  backdrop-filter:blur(12px);
+  border:1px solid #ffffff20;
+  border-radius:13px;
+  padding:11px 14px;
+  box-shadow:0 10px 30px #0008;
+  animation:panelFloat 4s ease-in-out infinite;
+}
+
+.float-panel small {
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.float-panel strong {
+  display:block;
+  font:700 16px 'Space Grotesk';
+}
+
+.panel-one {
+  top:12%;
+  left:5%;
+  animation-delay:.4s;
+}
+
+.panel-one strong { color:var(--cyan); }
+
+.panel-two {
+  right:5%;
+  top:29%;
+  animation-delay:1s;
+}
+
+.panel-two strong { color:var(--purple); }
+
+.panel-three {
+  bottom:12%;
+  right:7%;
+  animation-delay:1.5s;
+}
+
+.panel-three strong { color:var(--orange); }
+
+@keyframes panelFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-8px); }
+}
+
+.hero-art-label {
+  position:absolute;
+  bottom:20px;
+  left:0;
+  right:0;
+  text-align:center;
+  color:#c6bddf;
+  font:700 9px 'Exo 2';
+  letter-spacing:3px;
+}
+
+/* SECTIONS */
+
+section { padding:75px 0; }
+
+.section-head {
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 35px;
+}
+
+.section-head h2 {
+  font:700 clamp(30px,4vw,45px)/1.2 'Sora';
+  margin:12px 0;
+}
+
+.section-head p {
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* SCANNER */
+
+.panel {
+  background:linear-gradient(145deg,#171720,#101015);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:25px;
+}
+
+.scanner {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.panel h3 {
+  font:700 20px 'Sora';
+  margin-bottom:7px;
+}
+
+.panel>p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.upload {
+  min-height:220px;
+  margin-top:20px;
+  border:1px dashed #55556b;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.upload input { display:none; }
+
+.preview {
+  max-width:100%;
+  max-height:190px;
+  display:none;
+  border-radius:12px;
+  margin:10px auto;
+}
+
+.result {
+  min-height:220px;
+  margin-top:20px;
+  background:#09090d;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:20px;
+}
+
+.empty {
+  text-align:center;
+  color:#888;
+  padding:55px 5px;
+  font-size:13px;
+}
+
+.status {
+  font-size:12px;
+  color:var(--orange);
+  margin-top:12px;
+  min-height:20px;
+}
+
+.confidence {
+  font:700 12px 'Space Mono';
+  color:var(--lime);
+}
+
+.progress {
+  height:7px;
+  background:#292936;
+  border-radius:20px;
+  margin:10px 0 18px;
+  overflow:hidden;
+}
+
+.progress span {
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+}
+
+.nutrition-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+  margin:15px 0;
+}
+
+.nutrition-item {
+  background:#ffffff09;
+  border:1px solid #ffffff12;
+  border-radius:12px;
+  padding:12px;
+  text-align:center;
+}
+
+.nutrition-item strong {
+  display:block;
+  font:700 16px 'Space Mono';
+  color:var(--cyan);
+}
+
+.nutrition-item small {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.result-note {
+  font-size:12px;
+  color:#d0d0dd;
+  margin-top:10px;
+}
+
+/* FOOD LIBRARY */
+
+.food-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.food-tile {
+  min-height:270px;
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(145deg,#171720,#101015);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:20px;
+  transition:.25s;
+}
+
+.food-tile:hover {
+  transform:translateY(-5px);
+  border-color:var(--purple);
+  box-shadow:0 10px 30px #b69aff15;
+}
+
+.food-emoji {
+  font-size:36px;
+  margin-bottom:8px;
+}
+
+.food-tile h3 {
+  font:800 22px 'Urbanist';
+  margin-bottom:8px;
+}
+
+.food-tile p {
+  font-size:12px;
+  color:#b7b7c4;
+  line-height:1.8;
+}
+
+.food-tile p strong {
+  display:block;
+  font:700 10px 'Exo 2';
+  letter-spacing:1.2px;
+  color:var(--cyan);
+  margin:8px 0 3px;
+}
+
+.food-tile .tile-fact {
+  border-top:1px solid var(--line);
+  padding-top:10px;
+  margin-top:auto;
+  color:#e0d2ff;
+}
+
+.food-tile .tile-fact strong { color:var(--lime); }
+
+/* HOW IT WORKS */
+
+.how-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.how-card {
+  padding:23px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  transition:.25s;
+}
+
+.how-card:hover {
+  border-color:var(--cyan);
+  transform:translateY(-4px);
+}
+
+.how-card small {
+  color:var(--coral);
+  font:700 12px 'Space Mono';
+}
+
+.how-card h3 {
+  font:700 18px 'Sora';
+  margin:10px 0;
+}
+
+.how-card p {
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* ABOUT */
+
+.about {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  align-items:center;
+}
+
+.about h2 {
+  font:700 38px 'Sora';
+  margin:12px 0;
+}
+
+.about p {
+  font-size:14px;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+
+.about-card {
+  background:radial-gradient(circle at top right,#30204a,#14141b 65%);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:30px;
+}
+
+.big {
+  font:700 60px 'Space Grotesk';
+  color:var(--cyan);
+}
+
+footer {
+  border-top:1px solid var(--line);
+  padding:30px 4%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+footer .brand { color:white; }
+
+.disclaimer {
+  font-size:10px;
+  color:#858593;
+  margin-top:12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+  .hero,.scanner,.about { grid-template-columns:1fr; }
+  .food-grid { grid-template-columns:repeat(2,1fr); }
+  .navlinks { gap:12px;font-size:11px; }
+  .hero-art { min-height:390px; }
+}
+
+@media(max-width:560px) {
+  .food-grid,.how-grid { grid-template-columns:1fr; }
+  .navlinks { display:none; }
+  .hero h1 { letter-spacing:-2px; }
+  footer { flex-direction:column;text-align:center; }
+  .float-panel { padding:8px 10px; }
+  .panel-one { left:3%; }
+  .panel-two { right:3%; }
+  .panel-three { right:3%; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <a class="brand" href="#home">
+    <img class="fynova-logo" src="fynova-logo.png" alt="FYNOVA logo" onerror="this.style.display='none'">
+    FYNOVA
+  </a>
+
+  <div class="navlinks">
+    <a href="#home">Home</a>
+    <a href="#scanner">Food Scanner</a>
+    <a href="#library">Food Library</a>
+    <a href="#how">How It Works</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+
+<header class="container hero" id="home">
+
+  <div>
+    <div class="eyebrow">SMART FOOD TECHNOLOGY</div>
+
+    <h1>
+      Discover Food.<br>
+      <span class="gradient">Decode Nutrition.</span>
+    </h1>
+
+    <div class="script">A little smarter, every bite.</div>
+
+    <p>
+      Meet FYNOVA — an AI-powered food recognition and nutrition
+      analysis system that identifies everyday foods and helps
+      you explore their nutritional value.
+    </p>
+
+    <a class="btn primary" href="#scanner">Explore Food Scanner ↗</a>
+    <a class="btn outline" href="#library">Discover Foods</a>
+  </div>
+
+  <!-- ANIMATED AI CORE -->
+
+  <div class="hero-art">
+
+    <div class="float-panel panel-one">
+      <small>TRAINED DATASET</small>
+      <strong>12 Food Classes</strong>
+    </div>
+
+    <div class="float-panel panel-two">
+      <small>TECHNOLOGY</small>
+      <strong>AI Recognition</strong>
+    </div>
+
+    <div class="float-panel panel-three">
+      <small>SMART DISCOVERY</small>
+      <strong>Nutrition Insights</strong>
+    </div>
+
+    <div class="core">
+      <div class="core-ring"></div>
+      <div class="core-ring second"></div>
+
+      <div class="core-inner">
+        <div class="core-icon">⌗</div>
+        <div class="core-title">AI</div>
+        <div class="core-caption">FYNOVA CORE</div>
+      </div>
+    </div>
+
+    <div class="hero-art-label">
+      AI-POWERED FOOD INTELLIGENCE
+    </div>
+
+  </div>
+
+</header>
+
+<!-- FOOD SCANNER -->
+
+<section id="scanner">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="section-label">TRY THE MODEL</div>
+      <h2>Your food, <span class="gradient">decoded.</span></h2>
+      <p>
+        Upload a clear image of one food item to see the model's
+        prediction and nutrition information.
+      </p>
+    </div>
+
+    <div class="scanner">
+
+      <div class="panel">
+        <h3>01 / Upload an image</h3>
+        <p>Choose a JPG, PNG or WEBP image.</p>
+
+        <div class="upload" id="dropArea">
+
+          <div id="uploadPrompt">
+            <div style="font-size:40px">📷</div>
+            <b>Drop your food image here</b>
+            <p>or choose an image from your device</p>
+            <label class="btn primary" for="fileInput">Choose Image</label>
+          </div>
+
+          <div id="previewWrap" style="display:none;width:100%">
+            <img id="preview" class="preview" alt="Selected food">
+            <p id="fileName"></p>
+            <button class="btn outline" id="changeBtn">Change image</button>
+            <button class="btn primary" id="analyseBtn">Analyse Food ✦</button>
+          </div>
+
+        </div>
+
+        <input type="file" id="fileInput" accept="image/*">
+        <div class="status" id="status">Upload an image to begin.</div>
+      </div>
+
+      <div class="panel">
+        <h3>02 / Nutrition insight</h3>
+        <p>Your prediction and approximate nutrition per 100 g.</p>
+
+        <div class="result" id="resultBox">
+          <div class="empty">✨<br>Your food insight will appear here.</div>
+        </div>
+
+        <div class="disclaimer">
+          Nutrition values are approximate and may vary by variety,
+          ripeness and preparation. This is an educational tool,
+          not medical advice.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOD LIBRARY -->
+
+<section id="library">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="section-label">THE FYNOVA FOOD LIBRARY</div>
+      <h2>Everyday foods. <span class="gradient">Extra goodness.</span></h2>
+      <p>
+        Discover the benefits and fun facts about all 12 trained food classes.
+      </p>
+    </div>
+
+    <div class="food-grid" id="foodGrid"></div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section id="how">
+  <div class="container">
+
+    <div class="section-head">
+      <div class="section-label">SIMPLE BY DESIGN</div>
+      <h2>How FYNOVA works</h2>
+      <p>
+        From image input to meaningful food information,
+        explore the three simple stages.
+      </p>
+    </div>
+
+    <div class="how-grid">
+
+      <article class="how-card">
+        <small>STEP 01</small>
+        <h3>Upload</h3>
+        <p>Select a clear image of one food item from your device.</p>
+      </article>
+
+      <article class="how-card">
+        <small>STEP 02</small>
+        <h3>Recognise</h3>
+        <p>
+          The trained machine-learning model predicts one of its
+          12 learned food classes.
+        </p>
+      </article>
+
+      <article class="how-card">
+        <small>STEP 03</small>
+        <h3>Understand</h3>
+        <p>
+          Explore the prediction, confidence score and approximate
+          nutritional values.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="container about">
+
+    <div>
+      <div class="section-label">ABOUT THE PROJECT</div>
+
+      <h2>Technology meets everyday nutrition.</h2>
+
+      <p>
+        FYNOVA is a student AI project demonstrating how image
+        classification can be used to recognise common fruits
+        and vegetables.
+      </p>
+
+      <p>
+        The model has been trained using 12 food categories.
+        Its predictions may vary with image quality, lighting,
+        background and similarity to training images.
+      </p>
+
+      <p>
+        By combining image recognition with accessible food
+        information, FYNOVA demonstrates one practical application
+        of artificial intelligence in everyday life.
+      </p>
+    </div>
+
+    <div class="about-card">
+      <div class="big">12</div>
+      <h3>Trained food classes</h3>
+
+      <p style="color:var(--muted);margin-top:10px">
+        A collection of everyday fruits and vegetables,
+        supported by an interactive food information library.
+      </p>
+
+      <div class="script">Recognise Food. Understand Nutrition.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="brand">
+    <img class="fynova-logo" src="fynova-logo.png" alt="FYNOVA logo" onerror="this.style.display='none'">
+    FYNOVA
+  </div>
+
+  <div>
+    AI-Powered Food Recognition and Nutrition Analysis System
+    <br>© 2026 FYNOVA Student Project
+  </div>
+
+  <div class="script">Eat curious.</div>
+
+</footer>
+
+<script>
+
+/* TEACHABLE MACHINE MODEL */
+
+const MODEL_URL =
+"https://teachablemachine.withgoogle.com/models/h1N84Ck1p/";
+
+/* FOOD INFORMATION */
+
+const foods = {
+
+ apple:{
+  name:"Apple",emoji:"🍎",
+  benefitTitle:"For a happy gut",
+  benefit:"Supports digestion and gut health with fibre.",
+  fact:"Apples belong to the rose family, just like pears and strawberries.",
+  kcal:52,carbs:13.8,protein:0.3,fat:0.2,fibre:2.4
+ },
+
+ banana:{
+  name:"Banana",emoji:"🍌",
+  benefitTitle:"For everyday energy",
+  benefit:"Provides energy and potassium, which supports normal muscle function.",
+  fact:"Botanically, a banana is classified as a berry.",
+  kcal:89,carbs:22.8,protein:1.1,fat:0.3,fibre:2.6
+ },
+
+ orange:{
+  name:"Orange",emoji:"🍊",
+  benefitTitle:"For healthy skin",
+  benefit:"Vitamin C supports normal immune function and healthy skin.",
+  fact:"An orange is made up of juicy segments called carpels.",
+  kcal:47,carbs:11.8,protein:0.9,fat:0.1,fibre:2.4
+ },
+
+ guava:{
+  name:"Guava",emoji:"🍐",
+  benefitTitle:"For immunity & digestion",
+  benefit:"Provides vitamin C and fibre to support immunity and digestion.",
+  fact:"Guava is native to tropical areas of the Americas.",
+  kcal:68,carbs:14.3,protein:2.6,fat:1.0,fibre:5.4
+ },
+
+ mango:{
+  name:"Mango",emoji:"🥭",
+  benefitTitle:"For skin & vision",
+  benefit:"Contains vitamin C and beta-carotene, which supports normal vision and skin health.",
+  fact:"Mangoes have been cultivated in South Asia for thousands of years.",
+  kcal:60,carbs:15,protein:0.8,fat:0.4,fibre:1.6
+ },
+
+ pineapple:{
+  name:"Pineapple",emoji:"🍍",
+  benefitTitle:"For digestion",
+  benefit:"Provides vitamin C and fibre that contribute to normal digestion.",
+  fact:"A pineapple develops from many small flowers that join together.",
+  kcal:50,carbs:13.1,protein:0.5,fat:0.1,fibre:1.4
+ },
+
+ carrot:{
+  name:"Carrot",emoji:"🥕",
+  benefitTitle:"For skin & eyesight",
+  benefit:"Beta-carotene is converted into vitamin A, which supports normal vision and healthy skin.",
+  fact:"Carrots naturally come in purple, yellow, white and orange colours.",
+  kcal:41,carbs:9.6,protein:0.9,fat:0.2,fibre:2.8
+ },
+
+ watermelon:{
+  name:"Watermelon",emoji:"🍉",
+  benefitTitle:"For hydration",
+  benefit:"Its high water content helps support hydration, especially on warm days.",
+  fact:"Watermelon belongs to the same botanical family as cucumber and pumpkin.",
+  kcal:30,carbs:7.6,protein:0.6,fat:0.2,fibre:0.4
+ },
+
+ tomato:{
+  name:"Tomato",emoji:"🍅",
+  benefitTitle:"For antioxidant support",
+  benefit:"Contains vitamin C and lycopene, an antioxidant that helps protect cells.",
+  fact:"Tomato is botanically a fruit, although commonly used as a vegetable.",
+  kcal:18,carbs:3.9,protein:0.9,fat:0.2,fibre:1.2
+ },
+
+ onion:{
+  name:"Onion",emoji:"🧅",
+  benefitTitle:"For everyday wellness",
+  benefit:"Provides fibre and plant compounds that contribute to a varied, balanced diet.",
+  fact:"Cutting an onion releases compounds that can make your eyes water.",
+  kcal:40,carbs:9.3,protein:1.1,fat:0.1,fibre:1.7
+ },
+
+ papaya:{
+  name:"Papaya",emoji:"🍈",
+  benefitTitle:"For digestion & skin",
+  benefit:"Provides vitamin C, fibre and provitamin A carotenoids.",
+  fact:"Papaya contains an enzyme called papain.",
+  kcal:43,carbs:10.8,protein:0.5,fat:0.3,fibre:1.7
+ },
+
+ potato:{
+  name:"Potato",emoji:"🥔",
+  benefitTitle:"For energy",
+  benefit:"Provides carbohydrates for energy, along with potassium and vitamin B6.",
+  fact:"The part we eat is a tuber — a swollen underground stem.",
+  kcal:77,carbs:17.5,protein:2,fat:0.1,fibre:2.2
+ }
+
+};
+
+/* BUILD FOOD LIBRARY */
+
+const foodGrid = document.getElementById("foodGrid");
+
+Object.values(foods).forEach(food => {
+
+  const card = document.createElement("article");
+  card.className = "food-tile";
+
+  card.innerHTML = `
+    <div class="food-emoji">${food.emoji}</div>
+    <h3>${food.name}</h3>
+
+    <p>
+      <strong>✦ ${food.benefitTitle.toUpperCase()}</strong>
+      ${food.benefit}
+    </p>
+
+    <p class="tile-fact">
+      <strong>💡 FUN FACT</strong>
+      ${food.fact}
+    </p>
+  `;
+
+  foodGrid.appendChild(card);
+
+});
+
+/* IMAGE UPLOAD AND PREVIEW */
+
+const fileInput = document.getElementById("fileInput");
+const preview = document.getElementById("preview");
+const previewWrap = document.getElementById("previewWrap");
+const uploadPrompt = document.getElementById("uploadPrompt");
+const resultBox = document.getElementById("resultBox");
+const statusEl = document.getElementById("status");
+
+let selectedFile = null;
+let model = null;
+let modelLoading = null;
+
+function setStatus(message) {
+  statusEl.textContent = message;
+}
+
+function selectFile(file) {
+
+  if(!file || !file.type.startsWith("image/")) {
+    setStatus("Please select a valid image file.");
+    return;
+  }
+
+  selectedFile = file;
+
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+  previewWrap.style.display = "block";
+  uploadPrompt.style.display = "none";
+
+  document.getElementById("fileName").textContent = file.name;
+
+  setStatus("Image ready. Select Analyse Food.");
+
+}
+
+fileInput.addEventListener("change",e => {
+  selectFile(e.target.files[0]);
+});
+
+document.getElementById("changeBtn").addEventListener("click",() => {
+  fileInput.click();
+});
+
+/* DRAG AND DROP */
+
+const dropArea = document.getElementById("dropArea");
+
+dropArea.addEventListener("dragover",e => {
+  e.preventDefault();
+  dropArea.style.borderColor = "var(--cyan)";
+});
+
+dropArea.addEventListener("dragleave",() => {
+  dropArea.style.borderColor = "#55556b";
+});
+
+dropArea.addEventListener("drop",e => {
+  e.preventDefault();
+  dropArea.style.borderColor = "#55556b";
+  selectFile(e.dataTransfer.files[0]);
+});
+
+/* LOAD TRAINED MODEL */
+
+async function loadModel() {
+
+  if(model) return model;
+  if(modelLoading) return modelLoading;
+
+  modelLoading = tmImage.load(
+    MODEL_URL + "model.json",
+    MODEL_URL + "metadata.json"
+  );
+
+  try {
+
+    model = await modelLoading;
+    return model;
+
+  } catch(error) {
+
+    modelLoading = null;
+    throw error;
+
+  }
+
+}
+
+/* FOOD ANALYSIS */
+
+document.getElementById("analyseBtn").addEventListener("click",async() => {
+
+  if(!selectedFile) return;
+
+  const button = document.getElementById("analyseBtn");
+
+  button.disabled = true;
+  button.textContent = "Analysing…";
+
+  try {
+
+    if(!window.tmImage) {
+      throw new Error("AI library unavailable");
+    }
+
+    setStatus("Loading the trained AI model…");
+
+    await loadModel();
+
+    const image = new Image();
+    image.src = preview.src;
+
+    await new Promise((resolve,reject) => {
+      image.onload = resolve;
+      image.onerror = reject;
+    });
+
+    setStatus("Analysing your image…");
+
+    const predictions = await model.predict(image);
+
+    predictions.sort((a,b) => b.probability - a.probability);
+
+    const top = predictions[0];
+    const key = top.className.trim().toLowerCase();
+    const food = foods[key];
+
+    const percentage = (top.probability * 100).toFixed(1);
+
+    if(!food || top.probability < 0.60) {
+
+      resultBox.innerHTML = `
+        <div class="empty">
+          We couldn't confidently recognise this image.
+          <br><br>
+          Try a clearer image showing one food item.
+        </div>
+      `;
+
+      setStatus("Low confidence or unsupported class.");
+      return;
+
+    }
+
+    resultBox.innerHTML = `
+
+      <div style="font-size:38px">${food.emoji}</div>
+
+      <div style="font:800 26px Urbanist">
+        ${food.name}
+      </div>
+
+      <div class="confidence">
+        ${percentage}% MODEL CONFIDENCE
+      </div>
+
+      <div class="progress">
+        <span style="width:${percentage}%"></span>
+      </div>
+
+      <div class="section-label">
+        APPROX. NUTRITION PER 100 G
+      </div>
+
+      <div class="nutrition-grid">
+
+        <div class="nutrition-item">
+          <strong>${food.kcal}</strong>
+          <small>Calories (kcal)</small>
+        </div>
+
+        <div class="nutrition-item">
+          <strong>${food.carbs}g</strong>
+          <small>Carbohydrates</small>
+        </div>
+
+        <div class="nutrition-item">
+          <strong>${food.protein}g</strong>
+          <small>Protein</small>
+        </div>
+
+        <div class="nutrition-item">
+          <strong>${food.fibre}g</strong>
+          <small>Fibre</small>
+        </div>
+
+      </div>
+
+      <div class="result-note">
+        <b style="color:var(--lime)">
+          ${food.benefitTitle}:
+        </b>
+        ${food.benefit}
+      </div>
+
+      <div class="result-note">
+        <b style="color:var(--purple)">💡 Fun fact:</b>
+        ${food.fact}
+      </div>
+
+      <div class="result-note">
+        Fat: ${food.fat} g (approx.)
+      </div>
+
+    `;
+
+    setStatus("Analysis complete!");
+
+  } catch(error) {
+
+    console.error(error);
+
+    setStatus(
+      "Could not load the model. Check your internet connection and try again."
+    );
+
+    resultBox.innerHTML = `
+      <div class="empty">
+        The model could not be loaded.
+        <br>
+        Please refresh and try again.
+      </div>
+    `;
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Analyse Food ✦";
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
