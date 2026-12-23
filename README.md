@@ -226,7 +226,11 @@ FYNOVA can be expanded through:
 - Expanded nutritional information.
 - Enhanced recognition across different image conditions.
 
----
+--- Team Members
+1. Oviya N
+2. Dhanushka V
+3. Karthika P S
+4. Abirami J
 
 <div align="center">
 
