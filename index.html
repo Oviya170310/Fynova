@@ -286,7 +286,7 @@ nav {
 .float-panel {
   position:absolute;
   z-index:3;
-  background:#171722eF;
+  background:#171722ef;
   backdrop-filter:blur(12px);
   border:1px solid #ffffff20;
   border-radius:13px;
@@ -485,6 +485,73 @@ section { padding:75px 0; }
   font-size:12px;
   color:#d0d0dd;
   margin-top:10px;
+}
+
+/* LIVE IMAGE SCANNER */
+
+.preview-frame {
+  position:relative;
+  width:fit-content;
+  max-width:100%;
+  margin:10px auto;
+  overflow:hidden;
+  border-radius:14px;
+  isolation:isolate;
+}
+
+.preview-frame .preview {
+  display:block;
+  max-width:100%;
+  max-height:230px;
+  margin:0 auto;
+  border-radius:14px;
+}
+
+.preview-frame.scanning::before {
+  content:"";
+  position:absolute;
+  z-index:3;
+  left:0;
+  right:0;
+  top:0;
+  height:4px;
+  background:linear-gradient(90deg,transparent,var(--cyan),var(--purple),var(--cyan),transparent);
+  box-shadow:0 0 12px var(--cyan),0 0 26px var(--purple);
+  animation:liveScan 1.55s ease-in-out infinite;
+  pointer-events:none;
+}
+
+.preview-frame.scanning::after {
+  content:"AI SCANNING...";
+  position:absolute;
+  z-index:4;
+  left:10px;
+  bottom:10px;
+  padding:6px 10px;
+  border:1px solid #51e8ff70;
+  border-radius:20px;
+  background:#080808d9;
+  color:var(--cyan);
+  font:700 9px 'Exo 2';
+  letter-spacing:1.8px;
+  box-shadow:0 0 18px #51e8ff25;
+  pointer-events:none;
+}
+
+.preview-frame.scanning {
+  outline:1px solid #51e8ff80;
+  box-shadow:0 0 0 3px #51e8ff12,0 0 28px #51e8ff20;
+}
+
+@keyframes liveScan {
+  0% { top:0; opacity:0; }
+  12% { opacity:1; }
+  88% { opacity:1; }
+  100% { top:calc(100% - 4px); opacity:0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-frame.scanning::before { animation:none; top:50%; }
 }
 
 /* FOOD LIBRARY */
@@ -697,8 +764,6 @@ footer .brand { color:white; }
     <a class="btn outline" href="#library">Discover Foods</a>
   </div>
 
-  <!-- ANIMATED AI CORE -->
-
   <div class="hero-art">
 
     <div class="float-panel panel-one">
@@ -765,7 +830,9 @@ footer .brand { color:white; }
           </div>
 
           <div id="previewWrap" style="display:none;width:100%">
-            <img id="preview" class="preview" alt="Selected food">
+            <div class="preview-frame" id="scanContainer">
+              <img id="preview" class="preview" alt="Selected food">
+            </div>
             <p id="fileName"></p>
             <button class="btn outline" id="changeBtn">Change image</button>
             <button class="btn primary" id="analyseBtn">Analyse Food ✦</button>
@@ -930,7 +997,6 @@ const MODEL_URL =
 /* FOOD INFORMATION */
 
 const foods = {
-
  apple:{
   name:"Apple",emoji:"🍎",
   benefitTitle:"For a happy gut",
@@ -1065,10 +1131,12 @@ const previewWrap = document.getElementById("previewWrap");
 const uploadPrompt = document.getElementById("uploadPrompt");
 const resultBox = document.getElementById("resultBox");
 const statusEl = document.getElementById("status");
+const scanContainer = document.getElementById("scanContainer");
 
 let selectedFile = null;
 let model = null;
 let modelLoading = null;
+let previewUrl = null;
 
 function setStatus(message) {
   statusEl.textContent = message;
@@ -1081,12 +1149,23 @@ function selectFile(file) {
     return;
   }
 
-  selectedFile = file;
+  if(previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+  }
 
-  preview.src = URL.createObjectURL(file);
+  selectedFile = file;
+  previewUrl = URL.createObjectURL(file);
+
+  preview.src = previewUrl;
   preview.style.display = "block";
   previewWrap.style.display = "block";
   uploadPrompt.style.display = "none";
+
+  resultBox.innerHTML = `
+    <div class="empty">
+      ✨<br>Your food insight will appear here.
+    </div>
+  `;
 
   document.getElementById("fileName").textContent = file.name;
 
@@ -1147,24 +1226,28 @@ async function loadModel() {
 
 }
 
-/* FOOD ANALYSIS */
+/* FOOD ANALYSIS WITH LIVE SCANNING */
 
 document.getElementById("analyseBtn").addEventListener("click",async() => {
 
-  if(!selectedFile) return;
+  if(!selectedFile) {
+    setStatus("Please upload an image first.");
+    return;
+  }
 
   const button = document.getElementById("analyseBtn");
 
   button.disabled = true;
   button.textContent = "Analysing…";
 
+  scanContainer.classList.add("scanning");
+  setStatus("AI is preparing to scan your image…");
+
   try {
 
     if(!window.tmImage) {
       throw new Error("AI library unavailable");
     }
-
-    setStatus("Loading the trained AI model…");
 
     await loadModel();
 
@@ -1176,8 +1259,9 @@ document.getElementById("analyseBtn").addEventListener("click",async() => {
       image.onerror = reject;
     });
 
-    setStatus("Analysing your image…");
+    setStatus("AI is scanning your image…");
 
+    // Live scanning animation stays active during prediction.
     const predictions = await model.predict(image);
 
     predictions.sort((a,b) => b.probability - a.probability);
@@ -1285,6 +1369,7 @@ document.getElementById("analyseBtn").addEventListener("click",async() => {
 
   } finally {
 
+    scanContainer.classList.remove("scanning");
     button.disabled = false;
     button.textContent = "Analyse Food ✦";
 
