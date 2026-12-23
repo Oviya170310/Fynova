@@ -208,6 +208,11 @@ footer strong {color:var(--cyan);letter-spacing:2px}
   .profile-grid {grid-template-columns:1fr}
   .wide {grid-column:auto}
 }
+  #liveScanBtn {
+  cursor:pointer;
+  font:inherit;
+  margin-top:5px;
+}
 </style>
 </head>
 
@@ -227,6 +232,21 @@ footer strong {color:var(--cyan);letter-spacing:2px}
       <a href="#about">About</a>
     </nav>
   </div>
+  <div id="cameraArea" style="display:none; margin-top:20px;">
+  <video id="cameraVideo" autoplay playsinline
+    style="width:100%; max-width:450px; border-radius:15px;">
+  </video>
+
+  <br><br>
+
+  <button class="file-btn" type="button" id="captureBtn">
+    📸 Capture & Analyse
+  </button>
+
+  <button class="file-btn" type="button" id="stopCameraBtn">
+    ✖ Stop Camera
+  </button>
+</div>
 </header>
 
 <main>
@@ -257,8 +277,20 @@ footer strong {color:var(--cyan);letter-spacing:2px}
         <div class="upload-icon">📸</div>
         <h3>Drop your food image here</h3>
         <p>Or choose an image from your device</p>
-        <label class="file-btn" for="fileInput">Choose Image</label>
-        <input type="file" id="fileInput" accept="image/*">
+      <label class="file-btn" for="fileInput">Choose Image</label>
+<input type="file" id="fileInput" accept="image/*">
+
+<br><br>
+
+<button class="file-btn" type="button" id="liveScanBtn">
+  📷 Choose Live Web Scan
+</button>
+
+<br><br>
+
+<button class="file-btn" type="button" id="liveScanBtn">
+  📷 Choose Live Web Scan
+</button>
       </div>
 
       <div id="previewWrap">
@@ -355,7 +387,40 @@ const resetBtn = document.getElementById("resetBtn");
 const statusText = document.getElementById("status");
 const result = document.getElementById("result");
 const dropArea = document.getElementById("dropArea");
+const liveScanBtn = document.getElementById("liveScanBtn");
+const cameraArea = document.getElementById("cameraArea");
+const cameraVideo = document.getElementById("cameraVideo");
+const captureBtn = document.getElementById("captureBtn");
+const stopCameraBtn = document.getElementById("stopCameraBtn");
 
+let cameraStream = null;
+
+liveScanBtn.addEventListener("click", async function () {
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "environment" },
+      audio: false
+    });
+
+    cameraVideo.srcObject = cameraStream;
+    cameraArea.style.display = "block";
+    statusText.textContent = "Camera is ready. Position your food in view.";
+  } catch (error) {
+    statusText.textContent = "Unable to access camera. Check browser permissions.";
+  }
+});
+
+stopCameraBtn.addEventListener("click", function () {
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream = null;
+  }
+
+  cameraVideo.srcObject = null;
+  cameraArea.style.display = "none";
+  statusText.textContent = "";
+});
+  
 /* ==========================================
    FOOD DATABASE
    Nutrition values are approximate per 100g.
@@ -794,6 +859,33 @@ resetBtn.addEventListener("click",function() {
    FOOD ANALYSIS
 ========================================== */
 
+  captureBtn.addEventListener("click", async function () {
+  if (!cameraStream) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = cameraVideo.videoWidth;
+  canvas.height = cameraVideo.videoHeight;
+
+  const context = canvas.getContext("2d");
+  context.drawImage(cameraVideo, 0, 0);
+
+  const imageData = canvas.toDataURL("image/png");
+
+  preview.onload = function () {
+    selectedImage = imageData;
+    previewWrap.style.display = "block";
+    cameraArea.style.display = "none";
+
+    if (cameraStream) {
+      cameraStream.getTracks().forEach(track => track.stop());
+      cameraStream = null;
+    }
+
+    analyseBtn.click();
+  };
+
+  preview.src = imageData;
+});
 analyseBtn.addEventListener("click",async function() {
   if (!selectedImage) {
     statusText.textContent = "Please upload an image first.";
