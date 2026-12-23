@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FYNOVA | AI Food Recognition</title>
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="FYNOVA is an AI-powered food recognition and nutrition analysis platform.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +19,7 @@
 :root {
   --bg:#08090d;
   --panel:#11131b;
-  --panel2:#171a25;
+  --panel2:#191c27;
   --text:#f5f6fa;
   --muted:#a3a8b8;
   --cyan:#43e8ff;
@@ -24,149 +27,432 @@
   --pink:#ff76b7;
   --lime:#b8f36b;
   --orange:#ffad66;
-  --border:rgba(255,255,255,.10);
+  --border:rgba(255,255,255,.1);
 }
+
 * {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
+html {scroll-behavior:smooth;scroll-padding-top:90px}
 body {
   background:var(--bg);
   color:var(--text);
   font-family:'DM Sans',sans-serif;
   line-height:1.65;
+  overflow-x:hidden;
 }
+button,input {font:inherit}
+button {cursor:pointer}
 a {color:inherit;text-decoration:none}
-button {font:inherit;cursor:pointer}
-.container {width:min(1120px,92%);margin:auto}
+.container {width:min(1150px,92%);margin:auto}
+.gradient {
+  background:linear-gradient(100deg,var(--cyan),var(--purple),var(--pink));
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:gradient 5s linear infinite;
+}
+@keyframes gradient {to{background-position:200% center}}
+
 header {
-  position:sticky;top:0;z-index:20;
+  position:sticky;
+  top:0;
+  z-index:100;
   background:rgba(8,9,13,.88);
-  backdrop-filter:blur(16px);
+  backdrop-filter:blur(18px);
   border-bottom:1px solid var(--border);
 }
 .nav {
-  min-height:76px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
 }
 .brand {display:flex;align-items:center;gap:12px}
 .brand img {
-  width:43px;height:43px;object-fit:contain;
+  width:45px;height:45px;
+  object-fit:contain;
   border-radius:12px;
 }
 .brand-name {
-  font-family:'Exo 2',sans-serif;font-weight:800;
-  font-size:25px;letter-spacing:2px;
+  font-family:'Exo 2',sans-serif;
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:2px;
 }
 .brand-name span {color:var(--cyan)}
-.nav-links {display:flex;gap:25px;color:var(--muted);font-size:13px}
-.nav-links a:hover {color:var(--cyan)}
-.hero {
-  min-height:530px;display:grid;place-items:center;text-align:center;
-  padding:90px 0 75px;
-  background:
-    radial-gradient(ellipse at 20% 20%,rgba(181,138,255,.15),transparent 35%),
-    radial-gradient(ellipse at 80% 50%,rgba(67,232,255,.12),transparent 35%);
+.nav-links {display:flex;align-items:center;gap:25px}
+.nav-links a {
+  color:var(--muted);
+  font-size:13px;
+  transition:.25s;
 }
+.nav-links a:hover {color:var(--cyan)}
+.nav-cta {
+  padding:10px 18px;
+  border-radius:25px;
+  background:linear-gradient(100deg,var(--cyan),var(--purple));
+  color:#08090d!important;
+  font-weight:800;
+}
+
+.hero {
+  min-height:620px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:90px 0;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 15% 25%,rgba(181,138,255,.19),transparent 35%),
+    radial-gradient(ellipse at 85% 45%,rgba(67,232,255,.15),transparent 35%),
+    radial-gradient(ellipse at 50% 100%,rgba(255,118,183,.08),transparent 40%);
+}
+.hero::before,.hero::after {
+  content:"";
+  position:absolute;
+  width:250px;height:250px;
+  border:1px solid rgba(67,232,255,.1);
+  border-radius:50%;
+  pointer-events:none;
+}
+.hero::before {top:10%;left:-130px}
+.hero::after {bottom:-130px;right:-100px}
+.hero-content {position:relative;z-index:1}
 .eyebrow {
-  color:var(--cyan);font-size:12px;font-weight:700;
-  letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;
+  color:var(--cyan);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:17px;
 }
 .hero h1 {
   font-family:'Exo 2',sans-serif;
-  font-size:clamp(45px,8vw,85px);
-  line-height:1.05;letter-spacing:-2px;
+  font-size:clamp(45px,8vw,88px);
+  line-height:1.05;
+  letter-spacing:-2px;
 }
-.gradient {
-  background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+.hero p {
+  max-width:660px;
+  margin:24px auto;
+  color:var(--muted);
+  font-size:16px;
 }
-.hero p {max-width:650px;margin:22px auto;color:var(--muted);font-size:16px}
 .script {
-  font-family:'Sacramento',cursive;color:var(--pink);
-  font-size:35px;margin-top:12px;
+  font-family:'Sacramento',cursive;
+  font-size:38px;
+  color:var(--pink);
+  margin-top:10px;
 }
 .primary-btn {
-  border:0;border-radius:30px;padding:14px 25px;
-  color:#071015;background:linear-gradient(100deg,var(--cyan),#9cf4df);
-  font-weight:800;margin-top:27px;
-  box-shadow:0 0 28px rgba(67,232,255,.18);
+  display:inline-block;
+  border:0;
+  border-radius:30px;
+  padding:15px 27px;
+  color:#071015;
+  background:linear-gradient(100deg,var(--cyan),#a3f5e4);
+  font-weight:800;
+  margin-top:25px;
+  box-shadow:0 0 30px rgba(67,232,255,.2);
+  transition:.3s;
 }
-.primary-btn:hover {transform:translateY(-2px)}
-section {padding:75px 0}
-.section-head {text-align:center;margin-bottom:35px}
+.primary-btn:hover {
+  transform:translateY(-5px) scale(1.04);
+  box-shadow:0 0 40px rgba(67,232,255,.45);
+}
+.hero-tags {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:35px;
+}
+.hero-tags span {
+  padding:7px 13px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  border-radius:30px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+section {padding:85px 0}
+.section-head {text-align:center;margin-bottom:38px}
 .section-head h2 {
-  font-family:'Exo 2',sans-serif;font-size:clamp(28px,4vw,42px);
+  font-family:'Exo 2',sans-serif;
+  font-size:clamp(30px,4vw,45px);
 }
-.section-head p {color:var(--muted);margin-top:8px}
+.section-head p {color:var(--muted);margin-top:9px;font-size:14px}
+
+.feature-strip {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:-25px;
+  position:relative;
+  z-index:2;
+}
+.mini-feature {
+  padding:22px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  text-align:center;
+}
+.mini-feature strong {
+  display:block;
+  font-family:'Exo 2';
+  font-size:27px;
+  color:var(--cyan);
+}
+.mini-feature span {font-size:12px;color:var(--muted)}
+
 .scanner {
-  max-width:850px;margin:auto;background:var(--panel);
-  border:1px solid var(--border);border-radius:25px;padding:30px;
-  box-shadow:0 20px 70px rgba(0,0,0,.25);
+  max-width:900px;
+  margin:auto;
+  padding:28px;
+  background:linear-gradient(145deg,#151823,#0f1118);
+  border:1px solid rgba(67,232,255,.19);
+  border-radius:26px;
+  box-shadow:0 20px 80px rgba(0,0,0,.35);
+}
+.scanner-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:22px;
+}
+.scanner-top h3 {font-family:'Exo 2';font-size:21px}
+.live-indicator {
+  color:var(--lime);
+  font-size:11px;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.live-indicator::before {
+  content:"";
+  width:8px;height:8px;
+  background:var(--lime);
+  border-radius:50%;
+  box-shadow:0 0 12px var(--lime);
 }
 .upload-area {
   border:1.5px dashed rgba(67,232,255,.45);
-  border-radius:20px;padding:38px 20px;text-align:center;
+  border-radius:20px;
+  padding:40px 20px;
+  text-align:center;
   background:rgba(67,232,255,.035);
-  transition:.2s;
+  transition:.3s;
 }
-.upload-area.drag {background:rgba(67,232,255,.12);border-color:var(--cyan)}
-.upload-icon {font-size:42px;margin-bottom:10px}
+.upload-area.drag {
+  background:rgba(67,232,255,.13);
+  border-color:var(--cyan);
+  transform:scale(1.01);
+}
+.upload-icon {font-size:45px;margin-bottom:10px}
 .upload-area h3 {font-family:'Exo 2';font-size:22px}
-.upload-area p {color:var(--muted);font-size:13px;margin:7px 0 18px}
+.upload-area p {color:var(--muted);font-size:13px;margin:7px 0 20px}
 .file-btn {
-  display:inline-block;padding:11px 20px;border-radius:25px;
-  background:var(--panel2);border:1px solid var(--border);
-  color:var(--cyan);font-weight:700;font-size:13px;
+  display:inline-block;
+  padding:12px 21px;
+  border-radius:25px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--cyan);
+  font-weight:700;
+  font-size:13px;
+  transition:.3s;
+}
+.file-btn:hover {
+  border-color:var(--cyan);
+  transform:translateY(-3px);
+  box-shadow:0 0 20px rgba(67,232,255,.15);
 }
 #fileInput {display:none}
-#previewWrap {display:none;text-align:center;margin-top:22px}
-#preview {
-  max-width:100%;max-height:330px;border-radius:16px;
-  object-fit:contain;border:1px solid var(--border);
-}
-.action-row {display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.action-btn {
-  border:1px solid var(--border);border-radius:25px;
-  padding:12px 22px;background:var(--panel2);color:white;
-}
-.action-btn.main {background:linear-gradient(100deg,var(--cyan),var(--purple));color:#08090d;border:0;font-weight:800}
-.action-btn:disabled {opacity:.45;cursor:not-allowed}
-#status {text-align:center;color:var(--muted);font-size:13px;margin-top:17px}
-#result {display:none;margin-top:30px}
-.result-top {
-  text-align:center;padding:25px;border-radius:20px;
-  background:linear-gradient(130deg,rgba(67,232,255,.09),rgba(181,138,255,.10));
+#liveScanBtn {margin-left:7px}
+
+#cameraArea {
+  display:none;
+  text-align:center;
+  padding:20px;
+  margin-top:20px;
+  border-radius:18px;
+  background:#08090d;
   border:1px solid var(--border);
 }
-.food-emoji {font-size:55px}
-.result-top h2 {font-family:'Exo 2';font-size:32px;margin:5px}
+#cameraVideo {
+  display:block;
+  width:100%;
+  max-width:600px;
+  max-height:420px;
+  margin:auto;
+  object-fit:contain;
+  border-radius:14px;
+  background:#000;
+}
+.camera-actions {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:15px;
+}
+
+#previewWrap {display:none;text-align:center;margin-top:24px}
+#preview {
+  max-width:100%;
+  max-height:350px;
+  border-radius:17px;
+  object-fit:contain;
+  border:1px solid var(--border);
+}
+.action-row {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:18px;
+}
+.action-btn {
+  padding:12px 23px;
+  border-radius:25px;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:white;
+  transition:.3s;
+}
+.action-btn:hover {transform:translateY(-3px);border-color:var(--cyan)}
+.action-btn.main {
+  background:linear-gradient(100deg,var(--cyan),var(--purple));
+  color:#08090d;
+  border:0;
+  font-weight:800;
+}
+.action-btn:disabled {opacity:.45;cursor:not-allowed}
+#status {
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:18px;
+  min-height:22px;
+}
+#result {display:none;margin-top:32px}
+.result-top {
+  text-align:center;
+  padding:30px 20px;
+  border-radius:22px;
+  background:linear-gradient(130deg,rgba(67,232,255,.09),rgba(181,138,255,.12));
+  border:1px solid var(--border);
+}
+.food-emoji {font-size:65px}
+.result-top h2 {font-family:'Exo 2';font-size:35px}
 .confidence {color:var(--lime);font-weight:700;font-size:13px}
+.confidence-bar {
+  height:7px;
+  max-width:300px;
+  background:rgba(255,255,255,.1);
+  margin:13px auto;
+  border-radius:20px;
+  overflow:hidden;
+}
+.confidence-fill {
+  width:0;
+  height:100%;
+  background:linear-gradient(90deg,var(--cyan),var(--lime));
+  border-radius:20px;
+  transition:width 1s ease;
+}
+.result-top p {color:var(--muted);font-size:13px;margin-top:10px}
+
 .basic-grid {
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:12px;margin:18px 0;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin:18px 0;
 }
 .stat {
-  background:var(--panel2);border:1px solid var(--border);
-  border-radius:15px;padding:17px;text-align:center;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:19px 10px;
+  text-align:center;
+  transition:.3s;
 }
-.stat strong {display:block;font-family:'Exo 2';font-size:22px;color:var(--cyan)}
+.stat:hover {transform:translateY(-5px);border-color:var(--purple)}
+.stat strong {
+  display:block;
+  font-family:'Exo 2';
+  font-size:25px;
+  color:var(--cyan);
+}
 .stat span {font-size:11px;color:var(--muted)}
+
+.nutrition-visual {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin:22px 0;
+}
+.nutrient-card {
+  padding:19px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+}
+.nutrient-card h4 {font-size:13px;margin-bottom:12px}
+.nutrient-line {
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--muted);
+}
+.nutrient-track {
+  height:7px;
+  background:rgba(255,255,255,.08);
+  border-radius:20px;
+  margin-top:7px;
+  overflow:hidden;
+}
+.nutrient-fill {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  border-radius:20px;
+  transition:width 1s ease;
+}
+
 .profile-heading {
-  font-family:'Exo 2';font-size:25px;margin:32px 0 17px;
+  font-family:'Exo 2';
+  font-size:26px;
+  margin:35px 0 18px;
 }
 .profile-grid {
-  display:grid;grid-template-columns:repeat(2,1fr);gap:13px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
 }
 .info-card {
-  padding:20px;border-radius:16px;background:var(--panel);
-  border:1px solid var(--border);min-width:0;
+  padding:21px;
+  border-radius:17px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  min-width:0;
+  transition:.3s;
 }
+.info-card:hover {border-color:rgba(67,232,255,.35)}
 .info-card h3 {
-  font-family:'Exo 2';font-size:16px;margin-bottom:9px;
+  font-family:'Exo 2';
+  font-size:16px;
   color:var(--cyan);
+  margin-bottom:10px;
 }
 .info-card p,.info-card li {font-size:13px;color:#c4c8d3}
 .info-card ul {padding-left:18px}
-.info-card li {margin:4px 0}
 .info-card.highlight {
   border-color:rgba(255,118,183,.4);
   background:linear-gradient(120deg,rgba(255,118,183,.09),rgba(181,138,255,.08));
@@ -174,44 +460,138 @@ section {padding:75px 0}
 .info-card.highlight h3 {color:var(--pink)}
 .wide {grid-column:1/-1}
 .nutrition-table {width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
-.nutrition-table td {padding:8px 4px;border-bottom:1px solid var(--border);color:#c4c8d3}
-.nutrition-table td:last-child {text-align:right;color:var(--lime);font-weight:600}
-.library-grid {
-  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+.nutrition-table td {
+  padding:9px 4px;
+  border-bottom:1px solid var(--border);
+  color:#c4c8d3;
 }
+.nutrition-table td:last-child {
+  text-align:right;
+  color:var(--lime);
+  font-weight:600;
+}
+.info-card details summary {
+  cursor:pointer;
+  color:var(--cyan);
+  font-size:13px;
+  font-weight:700;
+  margin-top:12px;
+}
+.info-card details p {margin-top:10px}
 .food-card {
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:17px;padding:20px;text-align:center;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:20px;
+  text-align:center;
+  transition:.3s;
+  overflow:hidden;
 }
-.food-card .emoji {font-size:35px}
-.food-card h3 {font-family:'Exo 2';margin:7px 0}
+.food-card:hover {
+  transform:translateY(-8px);
+  border-color:var(--cyan);
+  box-shadow:0 12px 35px rgba(67,232,255,.1);
+}
+.food-card .emoji {
+  font-size:43px;
+  display:inline-block;
+  transition:.3s;
+}
+.food-card:hover .emoji {transform:scale(1.25) rotate(-8deg)}
+.food-card h3 {font-family:'Exo 2';margin:8px 0}
 .food-card p {font-size:12px;color:var(--muted)}
-.benefit {color:var(--lime)!important;margin-top:8px}
-.feature-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.feature {
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:17px;padding:22px;
+.benefit {color:var(--lime)!important;margin-top:9px}
+.library-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
 }
-.feature .emoji {font-size:28px}
-.feature h3 {font-family:'Exo 2';margin:9px 0}
+.library-controls {
+  max-width:700px;
+  margin:0 auto 28px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:17px;
+}
+#foodSearch {
+  width:100%;
+  padding:15px 20px;
+  border-radius:30px;
+  border:1px solid rgba(67,232,255,.3);
+  background:var(--panel);
+  color:white;
+  outline:none;
+}
+#foodSearch:focus {border-color:var(--cyan);box-shadow:0 0 20px rgba(67,232,255,.12)}
+.filter-buttons {display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+.filter-btn {
+  padding:9px 17px;
+  border-radius:25px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--muted);
+  transition:.25s;
+}
+.filter-btn.active,.filter-btn:hover {
+  background:linear-gradient(100deg,var(--cyan),var(--purple));
+  color:#08090d;
+  border-color:transparent;
+}
+#libraryCount {text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+
+.feature-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature {
+  padding:25px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:19px;
+  transition:.3s;
+}
+.feature:hover {transform:translateY(-7px);border-color:var(--purple)}
+.feature .emoji {font-size:31px}
+.feature h3 {font-family:'Exo 2';margin:10px 0}
 .feature p {font-size:13px;color:var(--muted)}
-footer {padding:35px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:12px}
-footer strong {color:var(--cyan);letter-spacing:2px}
-@media(max-width:750px) {
-  .nav-links {display:none}
-  .basic-grid {grid-template-columns:repeat(2,1fr)}
+footer {
+  padding:40px 0;
+  border-top:1px solid var(--border);
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+footer strong {color:var(--cyan);letter-spacing:3px;font-size:17px}
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.visible {opacity:1;transform:translateY(0)}
+
+@media(max-width:800px) {
+  .nav-links {gap:12px}
+  .nav-links a {font-size:11px}
   .library-grid {grid-template-columns:repeat(2,1fr)}
   .feature-grid {grid-template-columns:1fr}
 }
-@media(max-width:550px) {
-  .scanner {padding:15px}
+@media(max-width:650px) {
+  .nav {min-height:65px}
+  .nav-links {display:none}
+  .hero {min-height:520px;padding:70px 0}
+  section {padding:65px 0}
+  .feature-strip {grid-template-columns:1fr;margin-top:0}
+  .basic-grid {grid-template-columns:repeat(2,1fr)}
+  .nutrition-visual {grid-template-columns:1fr}
   .profile-grid {grid-template-columns:1fr}
   .wide {grid-column:auto}
+  .scanner {padding:16px}
+  #liveScanBtn {margin:12px 0 0}
 }
-  #liveScanBtn {
-  cursor:pointer;
-  font:inherit;
-  margin-top:5px;
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
 }
 </style>
 </head>
@@ -221,8 +601,7 @@ footer strong {color:var(--cyan);letter-spacing:2px}
 <header>
   <div class="container nav">
     <a class="brand" href="#home">
-      <img src="fynova-logo.png" alt="FYNOVA logo"
-           onerror="this.style.display='none'">
+      <img src="fynova-logo.png" alt="FYNOVA logo" onerror="this.style.display='none'">
       <div class="brand-name">FYN<span>OVA</span></div>
     </a>
     <nav class="nav-links">
@@ -230,62 +609,65 @@ footer strong {color:var(--cyan);letter-spacing:2px}
       <a href="#scanner">AI Scanner</a>
       <a href="#library">Food Library</a>
       <a href="#about">About</a>
+      <a href="#scanner" class="nav-cta">Try FYNOVA ↗</a>
     </nav>
   </div>
-  <div id="cameraArea" style="display:none; margin-top:20px;">
-  <video id="cameraVideo" autoplay playsinline
-    style="width:100%; max-width:450px; border-radius:15px;">
-  </video>
-
-  <br><br>
-
-  <button class="file-btn" type="button" id="captureBtn">
-    📸 Capture & Analyse
-  </button>
-
-  <button class="file-btn" type="button" id="stopCameraBtn">
-    ✖ Stop Camera
-  </button>
-</div>
 </header>
 
 <main>
+
 <section class="hero" id="home">
-  <div class="container">
-    <div class="eyebrow">Artificial Intelligence · Food · Nutrition</div>
+  <div class="container hero-content">
+    <div class="eyebrow">✦ Artificial Intelligence · Food · Nutrition ✦</div>
     <h1>Discover Food.<br><span class="gradient">Decode Nutrition.</span></h1>
-    <p>
-      Meet FYNOVA, an AI-powered food recognition and nutrition analysis
-      system that identifies selected food items and explores their
-      nutritional value through an interactive experience.
-    </p>
+    <p>Meet FYNOVA, an AI-powered food recognition and nutrition analysis system. Discover what's inside your food through intelligent image recognition and interactive nutritional insights.</p>
     <div class="script">A little smarter, every bite.</div>
-    <a href="#scanner"><button class="primary-btn">Explore AI Scanner ↗</button></a>
+    <a href="#scanner" class="primary-btn">Explore AI Scanner ↗</a>
+    <div class="hero-tags">
+      <span>✦ AI Recognition</span>
+      <span>✦ 12 Food Categories</span>
+      <span>✦ Nutrition Insights</span>
+    </div>
   </div>
 </section>
 
+<div class="container">
+  <div class="feature-strip">
+    <div class="mini-feature"><strong>12</strong><span>Trained Food Classes</span></div>
+    <div class="mini-feature"><strong>AI</strong><span>Image Recognition</span></div>
+    <div class="mini-feature"><strong>360°</strong><span>Food Insights</span></div>
+  </div>
+</div>
+
 <section id="scanner">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Intelligent food recognition</div>
       <h2>AI Food <span class="gradient">Scanner</span></h2>
-      <p>Upload a picture of one of the 12 trained food categories.</p>
+      <p>Upload a food image or use your camera to discover its nutritional profile.</p>
     </div>
 
-    <div class="scanner">
+    <div class="scanner reveal">
+      <div class="scanner-top">
+        <h3>✦ FYNOVA Vision Lab</h3>
+        <span class="live-indicator">AI Scanner</span>
+      </div>
+
       <div class="upload-area" id="dropArea">
         <div class="upload-icon">📸</div>
         <h3>Drop your food image here</h3>
-        <p>Or choose an image from your device</p>
-      <label class="file-btn" for="fileInput">Choose Image</label>
-<input type="file" id="fileInput" accept="image/*">
+        <p>Choose a clear image containing one food item.</p>
+        <label class="file-btn" for="fileInput">Choose Image ↗</label>
+        <input type="file" id="fileInput" accept="image/*">
+        <button class="file-btn" type="button" id="liveScanBtn">📷 Live Web Scan</button>
+      </div>
 
-<br><br>
-
-<button class="file-btn" type="button" id="liveScanBtn">
-  📷 Choose Live Web Scan
-</button>
-
+      <div id="cameraArea">
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <div class="camera-actions">
+          <button class="action-btn main" id="captureBtn">📸 Capture & Analyse</button>
+          <button class="action-btn" id="stopCameraBtn">✕ Stop Camera</button>
+        </div>
       </div>
 
       <div id="previewWrap">
@@ -303,10 +685,12 @@ footer strong {color:var(--cyan);letter-spacing:2px}
           <div class="food-emoji" id="foodEmoji"></div>
           <h2 id="foodName"></h2>
           <div class="confidence" id="confidence"></div>
-          <p id="foodDescription" style="color:var(--muted);font-size:13px;margin-top:8px"></p>
+          <div class="confidence-bar"><div class="confidence-fill" id="confidenceFill"></div></div>
+          <p id="foodDescription"></p>
         </div>
 
         <div class="basic-grid" id="basicStats"></div>
+        <div class="nutrition-visual" id="nutritionVisual"></div>
 
         <h2 class="profile-heading">Explore Your Food <span class="gradient">Profile</span></h2>
         <div class="profile-grid" id="detailedProfile"></div>
@@ -317,34 +701,43 @@ footer strong {color:var(--cyan);letter-spacing:2px}
 
 <section id="library">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">12 trained food categories</div>
-      <h2>Food <span class="gradient">Library</span></h2>
-      <p>Explore the foods included in the FYNOVA recognition model.</p>
+      <h2>Explore Food <span class="gradient">Library</span></h2>
+      <p>Search and discover the foods recognised by FYNOVA.</p>
+    </div>
+    <div class="library-controls reveal">
+      <input type="search" id="foodSearch" placeholder="🔍 Search your favourite food...">
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All Foods</button>
+        <button class="filter-btn" data-filter="fruit">🍎 Fruits</button>
+        <button class="filter-btn" data-filter="vegetable">🥕 Vegetables</button>
+      </div>
     </div>
     <div class="library-grid" id="foodLibrary"></div>
+    <p id="libraryCount"></p>
   </div>
 </section>
 
 <section id="about">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">About the project</div>
       <h2>Technology Meets <span class="gradient">Nutrition</span></h2>
       <p>Understanding how artificial intelligence can support food awareness.</p>
     </div>
     <div class="feature-grid">
-      <div class="feature">
+      <div class="feature reveal">
         <div class="emoji">🧠</div>
         <h3>AI Recognition</h3>
         <p>A machine-learning image classification model identifies food categories from uploaded images.</p>
       </div>
-      <div class="feature">
+      <div class="feature reveal">
         <div class="emoji">🍎</div>
         <h3>Nutrition Insights</h3>
         <p>Explore general nutritional information, food characteristics and possible health benefits.</p>
       </div>
-      <div class="feature">
+      <div class="feature reveal">
         <div class="emoji">✨</div>
         <h3>Interactive Learning</h3>
         <p>A user-friendly platform that makes learning about food and nutrition more engaging.</p>
@@ -352,6 +745,7 @@ footer strong {color:var(--cyan);letter-spacing:2px}
     </div>
   </div>
 </section>
+
 </main>
 
 <footer>
@@ -373,6 +767,7 @@ const MODEL_URL = "https://teachablemachine.withgoogle.com/models/h1N84Ck1p/";
 let model = null;
 let modelLoading = null;
 let selectedImage = null;
+let cameraStream = null;
 
 const fileInput = document.getElementById("fileInput");
 const preview = document.getElementById("preview");
@@ -388,608 +783,574 @@ const cameraVideo = document.getElementById("cameraVideo");
 const captureBtn = document.getElementById("captureBtn");
 const stopCameraBtn = document.getElementById("stopCameraBtn");
 
-let cameraStream = null;
+const fruitFoods = [
+  "apple","banana","orange","guava",
+  "mango","pineapple","watermelon","papaya"
+];
 
-liveScanBtn.addEventListener("click", async function () {
-  try {
-    cameraStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "environment" },
-      audio: false
-    });
+const vegetableFoods = ["carrot","tomato","onion","potato"];
 
-    cameraVideo.srcObject = cameraStream;
-    cameraArea.style.display = "block";
-    statusText.textContent = "Camera is ready. Position your food in view.";
-  } catch (error) {
-    statusText.textContent = "Unable to access camera. Check browser permissions.";
-  }
-});
-
-stopCameraBtn.addEventListener("click", function () {
-  if (cameraStream) {
-    cameraStream.getTracks().forEach(track => track.stop());
-    cameraStream = null;
-  }
-
-  cameraVideo.srcObject = null;
-  cameraArea.style.display = "none";
-  statusText.textContent = "";
-});
-  
 /* ==========================================
    FOOD DATABASE
-   Nutrition values are approximate per 100g.
 ========================================== */
 
 const foods = {
-  apple: {
-    name:"Apple", emoji:"🍎",
-    calories:52, carbs:13.8, protein:0.3, fat:0.2, fibre:2.4,
-    benefit:"Supports digestion and provides antioxidant compounds.",
-    fun:"Apples belong to the rose family, just like pears and peaches.",
-    description:"A crisp fruit containing fibre, water and useful plant compounds."
-  },
-  banana: {
-    name:"Banana", emoji:"🍌",
-    calories:89, carbs:22.8, protein:1.1, fat:0.3, fibre:2.6,
-    benefit:"Provides potassium and carbohydrates that help support normal muscle function and energy needs.",
-    fun:"Bananas are botanically berries, while strawberries are not true botanical berries.",
-    description:"A naturally sweet fruit known for its potassium and carbohydrate content."
-  },
-  orange: {
-    name:"Orange", emoji:"🍊",
-    calories:47, carbs:11.8, protein:0.9, fat:0.1, fibre:2.4,
-    benefit:"Vitamin C supports normal immune function and collagen formation.",
-    fun:"The orange colour comes from natural plant pigments called carotenoids.",
-    description:"A citrus fruit containing vitamin C, water and dietary fibre."
-  },
-  guava: {
-    name:"Guava", emoji:"🍈",
-    calories:68, carbs:14.3, protein:2.6, fat:1.0, fibre:5.4,
-    benefit:"Provides dietary fibre and vitamin C, supporting digestion and normal body functions.",
-    fun:"Guava can contain more vitamin C than many commonly eaten citrus fruits.",
-    description:"A tropical fruit with fragrant flesh and small edible seeds."
-  },
-  mango: {
-    name:"Mango", emoji:"🥭",
-    calories:60, carbs:15, protein:0.8, fat:0.4, fibre:1.6,
-    benefit:"Contains vitamin A precursors and vitamin C, which support normal vision and immune function.",
-    fun:"Mango belongs to the same botanical family as cashew and pistachio.",
-    description:"A tropical fruit with sweet flesh and naturally occurring carotenoids."
-  },
-  pineapple: {
-    name:"Pineapple", emoji:"🍍",
-    calories:50, carbs:13.1, protein:0.5, fat:0.1, fibre:1.4,
-    benefit:"Contains vitamin C and bromelain, an enzyme that breaks down proteins.",
-    fun:"A pineapple is made up of many small fruitlets joined together.",
-    description:"A tropical fruit recognised by its spiky outer skin and juicy flesh."
-  },
-  carrot: {
-    name:"Carrot", emoji:"🥕",
-    calories:41, carbs:9.6, protein:0.9, fat:0.2, fibre:2.8,
-    benefit:"Beta-carotene can be converted into vitamin A, which supports normal vision.",
-    fun:"Carrots are available in several colours, including purple, yellow and white.",
-    description:"A root vegetable known for beta-carotene and dietary fibre."
-  },
-  watermelon: {
-    name:"Watermelon", emoji:"🍉",
-    calories:30, carbs:7.6, protein:0.6, fat:0.2, fibre:0.4,
-    benefit:"Its high water content contributes to hydration, while lycopene acts as an antioxidant.",
-    fun:"Watermelon is botanically classified as a type of berry called a pepo.",
-    description:"A refreshing fruit with high water content and a naturally sweet taste."
-  },
-  tomato: {
-    name:"Tomato", emoji:"🍅",
-    calories:18, carbs:3.9, protein:0.9, fat:0.2, fibre:1.2,
-    benefit:"Provides lycopene, vitamin C and potassium as part of a varied diet.",
-    fun:"Tomatoes are botanically fruits, although they are commonly used as vegetables.",
-    description:"A fruit commonly used as a vegetable in everyday cooking."
-  },
-  onion: {
-    name:"Onion", emoji:"🧅",
-    calories:40, carbs:9.3, protein:1.1, fat:0.1, fibre:1.7,
-    benefit:"Contains prebiotic fibres and plant compounds that contribute to a balanced diet.",
-    fun:"Cutting onions releases compounds that can cause temporary eye irritation.",
-    description:"A bulb vegetable used widely to add flavour to dishes."
-  },
-  papaya: {
-    name:"Papaya", emoji:"🥭",
-    calories:43, carbs:10.8, protein:0.5, fat:0.3, fibre:1.7,
-    benefit:"Contains vitamin C and carotenoids, supporting normal immune and body functions.",
-    fun:"Papaya contains papain, an enzyme that helps break down proteins.",
-    description:"A tropical fruit with soft flesh and small black seeds."
-  },
-  potato: {
-    name:"Potato", emoji:"🥔",
-    calories:77, carbs:17.5, protein:2.0, fat:0.1, fibre:2.2,
-    benefit:"Provides carbohydrates for energy and potassium for normal muscle and nerve function.",
-    fun:"Potatoes were first domesticated in the Andes region of South America.",
-    description:"A starchy underground stem widely used in meals around the world."
-  }
+ apple:{name:"Apple",emoji:"🍎",calories:52,carbs:13.8,protein:0.3,fat:0.2,fibre:2.4,benefit:"Supports digestion and provides antioxidant compounds.",fun:"Apples belong to the rose family, just like pears and peaches.",description:"A crisp fruit containing fibre, water and useful plant compounds."},
+ banana:{name:"Banana",emoji:"🍌",calories:89,carbs:22.8,protein:1.1,fat:0.3,fibre:2.6,benefit:"Provides potassium and carbohydrates that help support normal muscle function and energy needs.",fun:"Bananas are botanically berries, while strawberries are not true botanical berries.",description:"A naturally sweet fruit known for its potassium and carbohydrate content."},
+ orange:{name:"Orange",emoji:"🍊",calories:47,carbs:11.8,protein:0.9,fat:0.1,fibre:2.4,benefit:"Vitamin C supports normal immune function and collagen formation.",fun:"The orange colour comes from natural plant pigments called carotenoids.",description:"A citrus fruit containing vitamin C, water and dietary fibre."},
+ guava:{name:"Guava",emoji:"🍈",calories:68,carbs:14.3,protein:2.6,fat:1.0,fibre:5.4,benefit:"Provides dietary fibre and vitamin C, supporting digestion and normal body functions.",fun:"Guava can contain more vitamin C than many commonly eaten citrus fruits.",description:"A tropical fruit with fragrant flesh and small edible seeds."},
+ mango:{name:"Mango",emoji:"🥭",calories:60,carbs:15,protein:0.8,fat:0.4,fibre:1.6,benefit:"Contains vitamin A precursors and vitamin C, which support normal vision and immune function.",fun:"Mango belongs to the same botanical family as cashew and pistachio.",description:"A tropical fruit with sweet flesh and naturally occurring carotenoids."},
+ pineapple:{name:"Pineapple",emoji:"🍍",calories:50,carbs:13.1,protein:0.5,fat:0.1,fibre:1.4,benefit:"Contains vitamin C and bromelain, an enzyme that breaks down proteins.",fun:"A pineapple is made up of many small fruitlets joined together.",description:"A tropical fruit recognised by its spiky outer skin and juicy flesh."},
+ carrot:{name:"Carrot",emoji:"🥕",calories:41,carbs:9.6,protein:0.9,fat:0.2,fibre:2.8,benefit:"Beta-carotene can be converted into vitamin A, which supports normal vision.",fun:"Carrots are available in several colours, including purple, yellow and white.",description:"A root vegetable known for beta-carotene and dietary fibre."},
+ watermelon:{name:"Watermelon",emoji:"🍉",calories:30,carbs:7.6,protein:0.6,fat:0.2,fibre:0.4,benefit:"Its high water content contributes to hydration, while lycopene acts as an antioxidant.",fun:"Watermelon is botanically classified as a type of berry called a pepo.",description:"A refreshing fruit with high water content and a naturally sweet taste."},
+ tomato:{name:"Tomato",emoji:"🍅",calories:18,carbs:3.9,protein:0.9,fat:0.2,fibre:1.2,benefit:"Provides lycopene, vitamin C and potassium as part of a varied diet.",fun:"Tomatoes are botanically fruits, although they are commonly used as vegetables.",description:"A fruit commonly used as a vegetable in everyday cooking."},
+ onion:{name:"Onion",emoji:"🧅",calories:40,carbs:9.3,protein:1.1,fat:0.1,fibre:1.7,benefit:"Contains prebiotic fibres and plant compounds that contribute to a balanced diet.",fun:"Cutting onions releases compounds that can cause temporary eye irritation.",description:"A bulb vegetable used widely to add flavour to dishes."},
+ papaya:{name:"Papaya",emoji:"🥭",calories:43,carbs:10.8,protein:0.5,fat:0.3,fibre:1.7,benefit:"Contains vitamin C and carotenoids, supporting normal immune and body functions.",fun:"Papaya contains papain, an enzyme that helps break down proteins.",description:"A tropical fruit with soft flesh and small black seeds."},
+ potato:{name:"Potato",emoji:"🥔",calories:77,carbs:17.5,protein:2.0,fat:0.1,fibre:2.2,benefit:"Provides carbohydrates for energy and potassium for normal muscle and nerve function.",fun:"Potatoes were first domesticated in the Andes region of South America.",description:"A starchy underground stem widely used in meals around the world."}
 };
 
 /* ==========================================
-   DETAILED FOOD INFORMATION
+   DETAILED FOOD DATABASE
 ========================================== */
 
 const detailedFoods = {
-  apple: {
-    botanical:"Kingdom: Plantae | Family: Rosaceae | Genus: Malus | Scientific name: Malus domestica",
-    origin:"Apples originated in Central Asia, particularly the region around present-day Kazakhstan. They spread through trade and migration into Europe and other parts of the world. Today, they are cultivated in many temperate regions.",
-    interesting:"Apples belong to the rose family. Their edible flesh develops from the flower's receptacle, and the core contains the seeds.",
-    vitamins:"Vitamin C, small amounts of vitamin K and several B vitamins.",
-    minerals:"Potassium, small amounts of copper and manganese.",
-    serving:"A small or medium apple can be included as one fruit serving. Individual needs vary depending on age and activity.",
-    health:"Fibre supports normal digestion. Vitamin C contributes to normal immune function, while plant compounds provide antioxidant activity.",
-    precautions:"Wash the apple before eating. People with particular fruit allergies should avoid it. Eating whole fruit provides fibre that may be reduced in juice.",
-    select:"Choose firm apples without bruises or soft spots. Store in a refrigerator to maintain freshness.",
-    culinary:"Eaten fresh, added to salads, cooked into desserts, baked into pies or blended into smoothies.",
-    nutrients:"Dietary fibre, vitamin C and polyphenol plant compounds.",
-    didyouknow:"Apple seeds contain naturally occurring compounds that can release cyanide when crushed and digested in large quantities. Avoid deliberately eating apple seeds."
-  },
-  banana: {
-    botanical:"Kingdom: Plantae | Family: Musaceae | Genus: Musa | Scientific name: Musa spp.",
-    origin:"Bananas were domesticated in Southeast Asia and the western Pacific region. They spread through trade routes to Africa and later to the Americas. They are now grown widely in tropical countries.",
-    interesting:"The banana plant is technically a large herb. Its fruit grows in clusters called hands.",
-    vitamins:"Vitamin B6, vitamin C and small amounts of folate.",
-    minerals:"Potassium, magnesium and manganese.",
-    serving:"One small or medium banana may be included as a fruit serving, depending on individual dietary needs.",
-    health:"Carbohydrates provide energy. Potassium supports normal muscle and nerve function, while vitamin B6 helps the body use energy from food.",
-    precautions:"People with banana allergies should avoid it. Very ripe bananas may have a softer texture and sweeter taste.",
-    select:"Choose bananas according to the desired ripeness. Store at room temperature and refrigerate once ripe if needed.",
-    culinary:"Eaten fresh, blended into smoothies, added to cereal, baked into bread or used in desserts.",
-    nutrients:"Potassium, vitamin B6, carbohydrates and dietary fibre.",
-    didyouknow:"Bananas are botanically classified as berries, while strawberries are not true botanical berries."
-  },
-  orange: {
-    botanical:"Kingdom: Plantae | Family: Rutaceae | Genus: Citrus | Scientific name: Citrus × sinensis",
-    origin:"Sweet oranges are believed to have originated in Southeast Asia. They spread to the Middle East and Mediterranean through trade. Portuguese and other traders helped introduce oranges to many regions.",
-    interesting:"The orange peel contains aromatic oils. The fruit is divided into segments, each containing juice-filled sacs.",
-    vitamins:"Vitamin C, folate and small amounts of vitamin A.",
-    minerals:"Potassium and calcium in smaller amounts.",
-    serving:"One medium orange can be included as a fruit serving. Whole fruit is a useful source of fibre.",
-    health:"Vitamin C supports collagen formation and normal immune function. Fibre supports digestion.",
-    precautions:"Citrus fruits may cause discomfort for some people with acid reflux. People with citrus allergies should avoid them.",
-    select:"Choose oranges that feel firm and heavy for their size. Keep them in a cool place or refrigerate.",
-    culinary:"Eaten fresh, juiced, used in salads, desserts, sauces and fruit-based drinks.",
-    nutrients:"Vitamin C, flavonoids, water and dietary fibre.",
-    didyouknow:"The colour of an orange peel can vary with growing conditions and temperature."
-  },
-  guava: {
-    botanical:"Kingdom: Plantae | Family: Myrtaceae | Genus: Psidium | Scientific name: Psidium guajava",
-    origin:"Guava is native to tropical America, especially parts of Central America and the Caribbean. It spread to Asia and Africa through trade and cultivation. It is now common in tropical and subtropical regions.",
-    interesting:"Guava has edible seeds and may have white, pink or red flesh depending on the variety.",
-    vitamins:"Vitamin C, vitamin A precursors and folate.",
-    minerals:"Potassium, magnesium and small amounts of copper.",
-    serving:"A small guava or a portion of cut guava may be enjoyed as a fruit serving.",
-    health:"Its fibre supports digestion. Vitamin C contributes to normal immune function and collagen formation.",
-    precautions:"Wash thoroughly before eating. People with sensitivities to seeds or fruit should consider their own tolerance.",
-    select:"Choose guavas that are firm but slightly soft when ripe and have a pleasant aroma. Refrigerate ripe fruit.",
-    culinary:"Eaten fresh, added to fruit salads, made into juice, jams, jellies and chutneys.",
-    nutrients:"Vitamin C, fibre, potassium and carotenoid compounds.",
-    didyouknow:"Guava is especially well known for its high vitamin C content."
-  },
-  mango: {
-    botanical:"Kingdom: Plantae | Family: Anacardiaceae | Genus: Mangifera | Scientific name: Mangifera indica",
-    origin:"Mango originated in South Asia, particularly the Indian subcontinent. It has been cultivated for thousands of years. Traders and travellers helped spread mango cultivation to other tropical regions.",
-    interesting:"Mango is related to cashew and pistachio. Its large central structure is a stone containing the seed.",
-    vitamins:"Vitamin C, vitamin A precursors, vitamin E and folate.",
-    minerals:"Potassium and small amounts of copper and magnesium.",
-    serving:"A moderate portion of fresh mango can be included as part of a varied diet.",
-    health:"Carotenoids support normal vision through their role as vitamin A precursors. Vitamin C supports normal immune function.",
-    precautions:"Some people may be sensitive to compounds in mango peel. Wash the fruit and remove the peel if it causes irritation.",
-    select:"Choose mangoes with a pleasant aroma and slight softness when ripe. Ripen at room temperature and refrigerate when ready.",
-    culinary:"Eaten fresh, used in smoothies, desserts, chutneys, salads and traditional dishes.",
-    nutrients:"Vitamin C, beta-carotene, fibre and natural carbohydrates.",
-    didyouknow:"Mango is known as the king of fruits in several South Asian cultures."
-  },
-  pineapple: {
-    botanical:"Kingdom: Plantae | Family: Bromeliaceae | Genus: Ananas | Scientific name: Ananas comosus",
-    origin:"Pineapple originated in South America, especially the region around present-day Brazil and Paraguay. Indigenous communities cultivated it before European contact. It later spread to tropical regions worldwide.",
-    interesting:"A pineapple forms from many individual flowers that join together into one compound fruit.",
-    vitamins:"Vitamin C, vitamin B6 and small amounts of thiamine.",
-    minerals:"Manganese, copper and potassium.",
-    serving:"A small bowl of pineapple pieces can be included as a fruit serving.",
-    health:"Vitamin C supports normal immune function. Bromelain is an enzyme that breaks down proteins.",
-    precautions:"Large amounts may irritate the mouth in some people. People with allergies should avoid pineapple.",
-    select:"Choose a pineapple with a fresh aroma and firm body. Refrigerate cut pieces in a covered container.",
-    culinary:"Eaten fresh, grilled, blended into smoothies or used in desserts, salads and savoury dishes.",
-    nutrients:"Vitamin C, manganese, water and bromelain.",
-    didyouknow:"Pineapple is not a single simple fruit; it develops from a cluster of flowers."
-  },
-  carrot: {
-    botanical:"Kingdom: Plantae | Family: Apiaceae | Genus: Daucus | Scientific name: Daucus carota subsp. sativus",
-    origin:"Carrots were first domesticated in Central Asia, with early varieties often purple or yellow. Orange carrots became popular later through cultivation in Europe. They are now grown worldwide.",
-    interesting:"Carrots are root vegetables. Their orange colour is mainly due to beta-carotene.",
-    vitamins:"Vitamin A precursors, vitamin K1 and vitamin B6.",
-    minerals:"Potassium and smaller amounts of manganese.",
-    serving:"A small carrot or a portion of sliced carrot can be included in meals or snacks.",
-    health:"Beta-carotene can be converted into vitamin A, which supports normal vision and immune function. Fibre supports digestion.",
-    precautions:"Wash and peel or scrub before eating. Very large amounts of carrot over time can cause harmless yellow-orange skin discolouration.",
-    select:"Choose firm carrots with smooth skin and bright colour. Remove leafy tops before refrigerating.",
-    culinary:"Eaten raw, steamed, roasted, added to soups, salads, curries and desserts.",
-    nutrients:"Beta-carotene, fibre, vitamin K and potassium.",
-    didyouknow:"Carrots naturally occur in several colours, including purple, yellow, red and white."
-  },
-  watermelon: {
-    botanical:"Kingdom: Plantae | Family: Cucurbitaceae | Genus: Citrullus | Scientific name: Citrullus lanatus",
-    origin:"Watermelon is believed to have originated in northeastern Africa. It was cultivated in ancient times and later spread through trade into the Mediterranean, Asia and other regions.",
-    interesting:"Watermelon contains a high proportion of water. Its red flesh often contains lycopene, a plant pigment.",
-    vitamins:"Vitamin C, vitamin A precursors and small amounts of vitamin B6.",
-    minerals:"Potassium and magnesium.",
-    serving:"A bowl of cut watermelon can be enjoyed as a fruit serving, especially in warm weather.",
-    health:"Its water content contributes to hydration. Vitamin C supports normal body functions and lycopene is an antioxidant compound.",
-    precautions:"Cut watermelon should be refrigerated. People with particular food sensitivities should consider their own tolerance.",
-    select:"Choose a firm watermelon without major bruises. Store whole fruit in a cool place and refrigerate cut pieces.",
-    culinary:"Eaten fresh, added to fruit salads, blended into drinks or served chilled.",
-    nutrients:"Water, lycopene, vitamin C and potassium.",
-    didyouknow:"Watermelon is botanically a type of berry known as a pepo."
-  },
-  tomato: {
-    botanical:"Kingdom: Plantae | Family: Solanaceae | Genus: Solanum | Scientific name: Solanum lycopersicum",
-    origin:"Tomatoes originated in western South America and were domesticated in the Americas. They were introduced to Europe after contact with the Americas. They later became an important ingredient in cuisines worldwide.",
-    interesting:"Tomatoes are botanically fruits because they develop from flowers and contain seeds.",
-    vitamins:"Vitamin C, vitamin K1, folate and vitamin A precursors.",
-    minerals:"Potassium and small amounts of manganese.",
-    serving:"A medium tomato or a portion of chopped tomato can be included in meals.",
-    health:"Lycopene is an antioxidant pigment. Vitamin C supports collagen formation and normal immune function.",
-    precautions:"Some people experience discomfort from acidic foods. People with tomato allergies should avoid them.",
-    select:"Choose firm tomatoes with smooth skin and a fresh aroma. Allow unripe tomatoes to ripen at room temperature.",
-    culinary:"Used in salads, soups, sauces, curries, sandwiches and cooked dishes.",
-    nutrients:"Lycopene, vitamin C, potassium and water.",
-    didyouknow:"Cooking tomatoes can make some lycopene easier for the body to absorb."
-  },
-  onion: {
-    botanical:"Kingdom: Plantae | Family: Amaryllidaceae | Genus: Allium | Scientific name: Allium cepa",
-    origin:"Onion has been cultivated for thousands of years, with its early history associated with Central and Western Asia. It spread through trade and migration. Today it is used in cuisines across the world.",
-    interesting:"The onion bulb is made of modified leaves that store nutrients. Its pungent compounds are released when the onion is cut.",
-    vitamins:"Vitamin C, vitamin B6 and folate.",
-    minerals:"Potassium and small amounts of manganese.",
-    serving:"Onion is commonly used in moderate amounts as part of cooked meals and salads.",
-    health:"Onions contain fibre and plant compounds such as quercetin. These contribute to the variety of nutrients in a balanced diet.",
-    precautions:"Cut onions should be stored in a covered container in the refrigerator. Some people may experience digestive discomfort.",
-    select:"Choose firm onions with dry outer skins and no soft spots. Store whole onions in a cool, dry, ventilated place.",
-    culinary:"Used raw in salads, cooked in curries, soups, sauces, stir-fries and many traditional dishes.",
-    nutrients:"Quercetin, fibre, vitamin C and sulphur-containing plant compounds.",
-    didyouknow:"Onions contain natural sulphur compounds that contribute to their distinctive smell and flavour."
-  },
-  papaya: {
-    botanical:"Kingdom: Plantae | Family: Caricaceae | Genus: Carica | Scientific name: Carica papaya",
-    origin:"Papaya originated in tropical America, likely in southern Mexico and Central America. It spread to the Caribbean and other tropical regions. It is now cultivated widely in warm climates.",
-    interesting:"Papaya contains papain, an enzyme that helps break down proteins. Its seeds are edible but have a strong, peppery taste.",
-    vitamins:"Vitamin C, vitamin A precursors and folate.",
-    minerals:"Potassium and magnesium.",
-    serving:"A small bowl of ripe papaya pieces can be included as a fruit serving.",
-    health:"Vitamin C supports normal immune function. Fibre contributes to digestive health.",
-    precautions:"People with latex or papaya allergies should be cautious. Unripe papaya may not be suitable for everyone, including during pregnancy.",
-    select:"Choose fruit with yellow-orange skin and slight softness when ripe. Refrigerate ripe cut papaya.",
-    culinary:"Eaten fresh, added to fruit salads, smoothies, desserts and some savoury preparations.",
-    nutrients:"Vitamin C, beta-carotene, fibre and papain.",
-    didyouknow:"Papain, an enzyme found in papaya, is also used in some food-processing applications."
-  },
-  potato: {
-    botanical:"Kingdom: Plantae | Family: Solanaceae | Genus: Solanum | Scientific name: Solanum tuberosum",
-    origin:"Potatoes originated in the Andes region of South America, where Indigenous communities cultivated them thousands of years ago. They were introduced to Europe in the 16th century. They later became a major food crop worldwide.",
-    interesting:"The potato is a stem tuber, not a root. Its small buds are called eyes and can grow into new plants.",
-    vitamins:"Vitamin C, vitamin B6 and small amounts of folate.",
-    minerals:"Potassium, magnesium and phosphorus.",
-    serving:"A moderate portion of cooked potato can be included as part of a balanced meal.",
-    health:"Potatoes provide carbohydrates for energy. Potassium supports normal muscle and nerve function.",
-    precautions:"Avoid eating green or heavily sprouted potatoes, as they may contain increased levels of natural glycoalkaloids. Cook potatoes properly.",
-    select:"Choose firm potatoes without green patches or excessive sprouting. Store in a cool, dark and ventilated place.",
-    culinary:"Boiled, baked, roasted, mashed or used in curries, soups and other dishes.",
-    nutrients:"Starch, potassium, vitamin B6 and vitamin C.",
-    didyouknow:"Potatoes were first domesticated in the Andes region of South America."
-  }
+ apple:{
+ botanical:"Kingdom: Plantae | Family: Rosaceae | Genus: Malus | Scientific name: Malus domestica",
+ origin:"Apples originated in Central Asia, particularly the region around present-day Kazakhstan. They spread through trade and migration into Europe and other parts of the world. Today, they are cultivated in many temperate regions.",
+ interesting:"Apples belong to the rose family. Their edible flesh develops from the flower's receptacle, and the core contains the seeds.",
+ vitamins:"Vitamin C, small amounts of vitamin K and several B vitamins.",
+ minerals:"Potassium, small amounts of copper and manganese.",
+ serving:"A small or medium apple can be included as one fruit serving. Individual needs vary depending on age and activity.",
+ health:"Fibre supports normal digestion. Vitamin C contributes to normal immune function, while plant compounds provide antioxidant activity.",
+ precautions:"Wash the apple before eating. People with particular fruit allergies should avoid it. Eating whole fruit provides fibre that may be reduced in juice.",
+ select:"Choose firm apples without bruises or soft spots. Store in a refrigerator to maintain freshness.",
+ culinary:"Eaten fresh, added to salads, cooked into desserts, baked into pies or blended into smoothies.",
+ nutrients:"Dietary fibre, vitamin C and polyphenol plant compounds.",
+ didyouknow:"Apple seeds contain naturally occurring compounds that can release cyanide when crushed and digested in large quantities. Avoid deliberately eating apple seeds."
+ },
+ banana:{
+ botanical:"Kingdom: Plantae | Family: Musaceae | Genus: Musa | Scientific name: Musa spp.",
+ origin:"Bananas were domesticated in Southeast Asia and the western Pacific region. They spread through trade routes to Africa and later to the Americas. They are now grown widely in tropical countries.",
+ interesting:"The banana plant is technically a large herb. Its fruit grows in clusters called hands.",
+ vitamins:"Vitamin B6, vitamin C and small amounts of folate.",
+ minerals:"Potassium, magnesium and manganese.",
+ serving:"One small or medium banana may be included as a fruit serving, depending on individual dietary needs.",
+ health:"Carbohydrates provide energy. Potassium supports normal muscle and nerve function, while vitamin B6 helps the body use energy from food.",
+ precautions:"People with banana allergies should avoid it. Very ripe bananas may have a softer texture and sweeter taste.",
+ select:"Choose bananas according to the desired ripeness. Store at room temperature and refrigerate once ripe if needed.",
+ culinary:"Eaten fresh, blended into smoothies, added to cereal, baked into bread or used in desserts.",
+ nutrients:"Potassium, vitamin B6, carbohydrates and dietary fibre.",
+ didyouknow:"Bananas are botanically classified as berries, while strawberries are not true botanical berries."
+ },
+ orange:{
+ botanical:"Kingdom: Plantae | Family: Rutaceae | Genus: Citrus | Scientific name: Citrus × sinensis",
+ origin:"Sweet oranges are believed to have originated in Southeast Asia. They spread to the Middle East and Mediterranean through trade. Portuguese and other traders helped introduce oranges to many regions.",
+ interesting:"The orange peel contains aromatic oils. The fruit is divided into segments, each containing juice-filled sacs.",
+ vitamins:"Vitamin C, folate and small amounts of vitamin A.",
+ minerals:"Potassium and calcium in smaller amounts.",
+ serving:"One medium orange can be included as a fruit serving. Whole fruit is a useful source of fibre.",
+ health:"Vitamin C supports collagen formation and normal immune function. Fibre supports digestion.",
+ precautions:"Citrus fruits may cause discomfort for some people with acid reflux. People with citrus allergies should avoid them.",
+ select:"Choose oranges that feel firm and heavy for their size. Keep them in a cool place or refrigerate.",
+ culinary:"Eaten fresh, juiced, used in salads, desserts, sauces and fruit-based drinks.",
+ nutrients:"Vitamin C, flavonoids, water and dietary fibre.",
+ didyouknow:"The colour of an orange peel can vary with growing conditions and temperature."
+ },
+ guava:{
+ botanical:"Kingdom: Plantae | Family: Myrtaceae | Genus: Psidium | Scientific name: Psidium guajava",
+ origin:"Guava is native to tropical America, especially parts of Central America and the Caribbean. It spread to Asia and Africa through trade and cultivation. It is now common in tropical and subtropical regions.",
+ interesting:"Guava has edible seeds and may have white, pink or red flesh depending on the variety.",
+ vitamins:"Vitamin C, vitamin A precursors and folate.",
+ minerals:"Potassium, magnesium and small amounts of copper.",
+ serving:"A small guava or a portion of cut guava may be enjoyed as a fruit serving.",
+ health:"Its fibre supports digestion. Vitamin C contributes to normal immune function and collagen formation.",
+ precautions:"Wash thoroughly before eating. People with sensitivities to seeds or fruit should consider their own tolerance.",
+ select:"Choose guavas that are firm but slightly soft when ripe and have a pleasant aroma. Refrigerate ripe fruit.",
+ culinary:"Eaten fresh, added to fruit salads, made into juice, jams, jellies and chutneys.",
+ nutrients:"Vitamin C, fibre, potassium and carotenoid compounds.",
+ didyouknow:"Guava is especially well known for its high vitamin C content."
+ },
+ mango:{
+ botanical:"Kingdom: Plantae | Family: Anacardiaceae | Genus: Mangifera | Scientific name: Mangifera indica",
+ origin:"Mango originated in South Asia, particularly the Indian subcontinent. It has been cultivated for thousands of years. Traders and travellers helped spread mango cultivation to other tropical regions.",
+ interesting:"Mango is related to cashew and pistachio. Its large central structure is a stone containing the seed.",
+ vitamins:"Vitamin C, vitamin A precursors, vitamin E and folate.",
+ minerals:"Potassium and small amounts of copper and magnesium.",
+ serving:"A moderate portion of fresh mango can be included as part of a varied diet.",
+ health:"Carotenoids support normal vision through their role as vitamin A precursors. Vitamin C supports normal immune function.",
+ precautions:"Some people may be sensitive to compounds in mango peel. Wash the fruit and remove the peel if it causes irritation.",
+ select:"Choose mangoes with a pleasant aroma and slight softness when ripe. Ripen at room temperature and refrigerate when ready.",
+ culinary:"Eaten fresh, used in smoothies, desserts, chutneys, salads and traditional dishes.",
+ nutrients:"Vitamin C, beta-carotene, fibre and natural carbohydrates.",
+ didyouknow:"Mango is known as the king of fruits in several South Asian cultures."
+ },
+ pineapple:{
+ botanical:"Kingdom: Plantae | Family: Bromeliaceae | Genus: Ananas | Scientific name: Ananas comosus",
+ origin:"Pineapple originated in South America, especially the region around present-day Brazil and Paraguay. Indigenous communities cultivated it before European contact. It later spread to tropical regions worldwide.",
+ interesting:"A pineapple forms from many individual flowers that join together into one compound fruit.",
+ vitamins:"Vitamin C, vitamin B6 and small amounts of thiamine.",
+ minerals:"Manganese, copper and potassium.",
+ serving:"A small bowl of pineapple pieces can be included as a fruit serving.",
+ health:"Vitamin C supports normal immune function. Bromelain is an enzyme that breaks down proteins.",
+ precautions:"Large amounts may irritate the mouth in some people. People with allergies should avoid pineapple.",
+ select:"Choose a pineapple with a fresh aroma and firm body. Refrigerate cut pieces in a covered container.",
+ culinary:"Eaten fresh, grilled, blended into smoothies or used in desserts, salads and savoury dishes.",
+ nutrients:"Vitamin C, manganese, water and bromelain.",
+ didyouknow:"Pineapple is not a single simple fruit; it develops from a cluster of flowers."
+ },
+ carrot:{
+ botanical:"Kingdom: Plantae | Family: Apiaceae | Genus: Daucus | Scientific name: Daucus carota subsp. sativus",
+ origin:"Carrots were first domesticated in Central Asia, with early varieties often purple or yellow. Orange carrots became popular later through cultivation in Europe. They are now grown worldwide.",
+ interesting:"Carrots are root vegetables. Their orange colour is mainly due to beta-carotene.",
+ vitamins:"Vitamin A precursors, vitamin K1 and vitamin B6.",
+ minerals:"Potassium and smaller amounts of manganese.",
+ serving:"A small carrot or a portion of sliced carrot can be included in meals or snacks.",
+ health:"Beta-carotene can be converted into vitamin A, which supports normal vision and immune function. Fibre supports digestion.",
+ precautions:"Wash and peel or scrub before eating. Very large amounts of carrot over time can cause harmless yellow-orange skin discolouration.",
+ select:"Choose firm carrots with smooth skin and bright colour. Remove leafy tops before refrigerating.",
+ culinary:"Eaten raw, steamed, roasted, added to soups, salads, curries and desserts.",
+ nutrients:"Beta-carotene, fibre, vitamin K and potassium.",
+ didyouknow:"Carrots naturally occur in several colours, including purple, yellow, red and white."
+ },
+ watermelon:{
+ botanical:"Kingdom: Plantae | Family: Cucurbitaceae | Genus: Citrullus | Scientific name: Citrullus lanatus",
+ origin:"Watermelon is believed to have originated in northeastern Africa. It was cultivated in ancient times and later spread through trade into the Mediterranean, Asia and other regions.",
+ interesting:"Watermelon contains a high proportion of water. Its red flesh often contains lycopene, a plant pigment.",
+ vitamins:"Vitamin C, vitamin A precursors and small amounts of vitamin B6.",
+ minerals:"Potassium and magnesium.",
+ serving:"A bowl of cut watermelon can be enjoyed as a fruit serving, especially in warm weather.",
+ health:"Its water content contributes to hydration. Vitamin C supports normal body functions and lycopene is an antioxidant compound.",
+ precautions:"Cut watermelon should be refrigerated. People with particular food sensitivities should consider their own tolerance.",
+ select:"Choose a firm watermelon without major bruises. Store whole fruit in a cool place and refrigerate cut pieces.",
+ culinary:"Eaten fresh, added to fruit salads, blended into drinks or served chilled.",
+ nutrients:"Water, lycopene, vitamin C and potassium.",
+ didyouknow:"Watermelon is botanically a type of berry known as a pepo."
+ },
+ tomato:{
+ botanical:"Kingdom: Plantae | Family: Solanaceae | Genus: Solanum | Scientific name: Solanum lycopersicum",
+ origin:"Tomatoes originated in western South America and were domesticated in the Americas. They were introduced to Europe after contact with the Americas. They later became an important ingredient in cuisines worldwide.",
+ interesting:"Tomatoes are botanically fruits because they develop from flowers and contain seeds.",
+ vitamins:"Vitamin C, vitamin K1, folate and vitamin A precursors.",
+ minerals:"Potassium and small amounts of manganese.",
+ serving:"A medium tomato or a portion of chopped tomato can be included in meals.",
+ health:"Lycopene is an antioxidant pigment. Vitamin C supports collagen formation and normal immune function.",
+ precautions:"Some people experience discomfort from acidic foods. People with tomato allergies should avoid them.",
+ select:"Choose firm tomatoes with smooth skin and a fresh aroma. Allow unripe tomatoes to ripen at room temperature.",
+ culinary:"Used in salads, soups, sauces, curries, sandwiches and cooked dishes.",
+ nutrients:"Lycopene, vitamin C, potassium and water.",
+ didyouknow:"Cooking tomatoes can make some lycopene easier for the body to absorb."
+ },
+ onion:{
+ botanical:"Kingdom: Plantae | Family: Amaryllidaceae | Genus: Allium | Scientific name: Allium cepa",
+ origin:"Onion has been cultivated for thousands of years, with its early history associated with Central and Western Asia. It spread through trade and migration. Today it is used in cuisines across the world.",
+ interesting:"The onion bulb is made of modified leaves that store nutrients. Its pungent compounds are released when the onion is cut.",
+ vitamins:"Vitamin C, vitamin B6 and folate.",
+ minerals:"Potassium and small amounts of manganese.",
+ serving:"Onion is commonly used in moderate amounts as part of cooked meals and salads.",
+ health:"Onions contain fibre and plant compounds such as quercetin. These contribute to the variety of nutrients in a balanced diet.",
+ precautions:"Cut onions should be stored in a covered container in the refrigerator. Some people may experience digestive discomfort.",
+ select:"Choose firm onions with dry outer skins and no soft spots. Store whole onions in a cool, dry, ventilated place.",
+ culinary:"Used raw in salads, cooked in curries, soups, sauces, stir-fries and many traditional dishes.",
+ nutrients:"Quercetin, fibre, vitamin C and sulphur-containing plant compounds.",
+ didyouknow:"Onions contain natural sulphur compounds that contribute to their distinctive smell and flavour."
+ },
+ papaya:{
+ botanical:"Kingdom: Plantae | Family: Caricaceae | Genus: Carica | Scientific name: Carica papaya",
+ origin:"Papaya originated in tropical America, likely in southern Mexico and Central America. It spread to the Caribbean and other tropical regions. It is now cultivated widely in warm climates.",
+ interesting:"Papaya contains papain, an enzyme that helps break down proteins. Its seeds are edible but have a strong, peppery taste.",
+ vitamins:"Vitamin C, vitamin A precursors and folate.",
+ minerals:"Potassium and magnesium.",
+ serving:"A small bowl of ripe papaya pieces can be included as a fruit serving.",
+ health:"Vitamin C supports normal immune function. Fibre contributes to digestive health.",
+ precautions:"People with latex or papaya allergies should be cautious. Unripe papaya may not be suitable for everyone, including during pregnancy.",
+ select:"Choose fruit with yellow-orange skin and slight softness when ripe. Refrigerate ripe cut papaya.",
+ culinary:"Eaten fresh, added to fruit salads, smoothies, desserts and some savoury preparations.",
+ nutrients:"Vitamin C, beta-carotene, fibre and papain.",
+ didyouknow:"Papain, an enzyme found in papaya, is also used in some food-processing applications."
+ },
+ potato:{
+ botanical:"Kingdom: Plantae | Family: Solanaceae | Genus: Solanum | Scientific name: Solanum tuberosum",
+ origin:"Potatoes originated in the Andes region of South America, where Indigenous communities cultivated them thousands of years ago. They were introduced to Europe in the 16th century. They later became a major food crop worldwide.",
+ interesting:"The potato is a stem tuber, not a root. Its small buds are called eyes and can grow into new plants.",
+ vitamins:"Vitamin C, vitamin B6 and small amounts of folate.",
+ minerals:"Potassium, magnesium and phosphorus.",
+ serving:"A moderate portion of cooked potato can be included as part of a balanced meal.",
+ health:"Potatoes provide carbohydrates for energy. Potassium supports normal muscle and nerve function.",
+ precautions:"Avoid eating green or heavily sprouted potatoes, as they may contain increased levels of natural glycoalkaloids. Cook potatoes properly.",
+ select:"Choose firm potatoes without green patches or excessive sprouting. Store in a cool, dark and ventilated place.",
+ culinary:"Boiled, baked, roasted, mashed or used in curries, soups and other dishes.",
+ nutrients:"Starch, potassium, vitamin B6 and vitamin C.",
+ didyouknow:"Potatoes were first domesticated in the Andes region of South America."
+ }
 };
 
 /* ==========================================
-   BUILD THE 12-SECTION FOOD PROFILE
+   BUILD FOOD PROFILE
 ========================================== */
 
 function buildDetailedProfile(food,key) {
-  const d = detailedFoods[key];
+ const d=detailedFoods[key];
+ if(!d) return '<div class="info-card wide"><h3>Profile unavailable</h3></div>';
 
-  if (!d) {
-    return `
-      <div class="info-card wide">
-        <h3>Detailed profile unavailable</h3>
-        <p>The detailed information for this predicted food could not be found.</p>
-      </div>`;
-  }
+ const cards=[
+  ["01 · Botanical Classification",d.botanical],
+  ["02 · Origin & History",d.origin],
+  ["03 · Interesting Facts",d.interesting],
+  ["04 · Benefits for the Body",food.benefit],
+  ["06 · Daily Consumption Guide",d.serving],
+  ["07 · Health Benefits",d.health],
+  ["08 · Possible Precautions",d.precautions],
+  ["09 · How to Select & Store",d.select],
+  ["10 · Culinary Uses",d.culinary],
+  ["11 · Nutrient Highlights",d.nutrients]
+ ];
 
-  return `
-    <div class="info-card wide">
-      <h3>01 · Botanical Classification</h3>
-      <p>${d.botanical}</p>
-    </div>
+ let html=`
+ <div class="info-card wide">
+  <h3>05 · Complete Nutrition</h3>
+  <table class="nutrition-table">
+   <tr><td>Energy</td><td>${food.calories} kcal</td></tr>
+   <tr><td>Carbohydrates</td><td>${food.carbs} g</td></tr>
+   <tr><td>Protein</td><td>${food.protein} g</td></tr>
+   <tr><td>Total fat</td><td>${food.fat} g</td></tr>
+   <tr><td>Dietary fibre</td><td>${food.fibre} g</td></tr>
+   <tr><td>Vitamins</td><td>${d.vitamins}</td></tr>
+   <tr><td>Minerals</td><td>${d.minerals}</td></tr>
+  </table>
+  <p style="margin-top:10px;font-size:11px">Approximate values per 100 g of raw edible portion.</p>
+ </div>`;
 
-    <div class="info-card">
-      <h3>02 · Origin & History</h3>
-      <p>${d.origin}</p>
-    </div>
+ cards.forEach((item,i)=>{
+  html+=`
+  <div class="info-card">
+   <h3>${item[0]}</h3>
+   <p>${item[1]}</p>
+  </div>`;
+ });
 
-    <div class="info-card">
-      <h3>03 · Interesting Facts</h3>
-      <p>${d.interesting}</p>
-    </div>
+ html+=`
+ <div class="info-card highlight wide">
+  <h3>12 · Did You Know? ✨</h3>
+  <p>${d.didyouknow}</p>
+ </div>`;
 
-    <div class="info-card">
-      <h3>04 · Benefits for the Body</h3>
-      <p>${food.benefit}</p>
-    </div>
-
-    <div class="info-card">
-      <h3>05 · Complete Nutrition</h3>
-      <table class="nutrition-table">
-        <tr><td>Energy</td><td>${food.calories} kcal</td></tr>
-        <tr><td>Carbohydrates</td><td>${food.carbs} g</td></tr>
-        <tr><td>Protein</td><td>${food.protein} g</td></tr>
-        <tr><td>Total fat</td><td>${food.fat} g</td></tr>
-        <tr><td>Dietary fibre</td><td>${food.fibre} g</td></tr>
-        <tr><td>Vitamins</td><td>${d.vitamins}</td></tr>
-        <tr><td>Minerals</td><td>${d.minerals}</td></tr>
-      </table>
-      <p style="margin-top:10px;font-size:11px">Approximate values per 100 g of raw edible portion.</p>
-    </div>
-
-    <div class="info-card">
-      <h3>06 · Daily Consumption Guide</h3>
-      <p>${d.serving}</p>
-    </div>
-
-    <div class="info-card">
-      <h3>07 · Health Benefits</h3>
-      <p>${d.health}</p>
-    </div>
-
-    <div class="info-card">
-      <h3>08 · Possible Precautions</h3>
-      <p>${d.precautions}</p>
-    </div>
-
-    <div class="info-card">
-      <h3>09 · How to Select & Store</h3>
-      <p>${d.select}</p>
-    </div>
-
-    <div class="info-card">
-      <h3>10 · Culinary Uses</h3>
-      <p>${d.culinary}</p>
-    </div>
-
-    <div class="info-card">
-      <h3>11 · Nutrient Highlights</h3>
-      <p>${d.nutrients}</p>
-    </div>
-
-    <div class="info-card highlight wide">
-      <h3>12 · Did You Know? ✨</h3>
-      <p>${d.didyouknow}</p>
-    </div>
-  `;
+ return html;
 }
 
 /* ==========================================
-   LOAD MODEL
+   MODEL LOADING
 ========================================== */
 
 async function loadModel() {
-  if (model) return model;
-  if (modelLoading) return modelLoading;
+ if(model) return model;
+ if(modelLoading) return modelLoading;
 
-  statusText.textContent = "Loading AI model...";
+ statusText.textContent="Loading FYNOVA AI model...";
 
-  modelLoading = tmImage.load(
-    MODEL_URL + "model.json",
-    MODEL_URL + "metadata.json"
-  );
+ modelLoading=tmImage.load(
+  MODEL_URL+"model.json",
+  MODEL_URL+"metadata.json"
+ );
 
-  try {
-    model = await modelLoading;
-    statusText.textContent = "AI model ready. Upload a food image to begin.";
-    analyseBtn.disabled = false;
-    return model;
-  } catch(error) {
-    modelLoading = null;
-    statusText.textContent = "Model could not load. Check your internet connection and refresh.";
-    console.error("Model loading error:",error);
-    throw error;
-  }
+ try {
+  model=await modelLoading;
+  statusText.textContent="AI model ready. Upload a food image to begin.";
+  analyseBtn.disabled=false;
+  return model;
+ } catch(error) {
+  modelLoading=null;
+  statusText.textContent="Model could not load. Check your internet connection and refresh.";
+  console.error(error);
+  throw error;
+ }
 }
 
 /* ==========================================
-   IMAGE UPLOAD AND PREVIEW
+   CAMERA FUNCTIONS
+========================================== */
+
+function stopCamera() {
+ if(cameraStream) {
+  cameraStream.getTracks().forEach(track=>track.stop());
+  cameraStream=null;
+ }
+ cameraVideo.srcObject=null;
+ cameraArea.style.display="none";
+}
+
+liveScanBtn.addEventListener("click",async()=>{
+ try {
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+   throw new Error("Camera is not supported in this browser.");
+  }
+  stopCamera();
+  cameraStream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:{ideal:"environment"}},
+   audio:false
+  });
+  cameraVideo.srcObject=cameraStream;
+  cameraArea.style.display="block";
+  await cameraVideo.play();
+  statusText.textContent="Camera ready! Place one food item in view.";
+  cameraArea.scrollIntoView({behavior:"smooth",block:"center"});
+ } catch(error) {
+  console.error(error);
+  statusText.textContent="Unable to access camera. Check browser permissions and use HTTPS.";
+ }
+});
+
+stopCameraBtn.addEventListener("click",()=>{
+ stopCamera();
+ statusText.textContent="Camera stopped.";
+});
+
+captureBtn.addEventListener("click",()=>{
+ if(!cameraStream || !cameraVideo.videoWidth) {
+  statusText.textContent="Camera is not ready yet. Please wait a moment.";
+  return;
+ }
+
+ const canvas=document.createElement("canvas");
+ canvas.width=cameraVideo.videoWidth;
+ canvas.height=cameraVideo.videoHeight;
+ canvas.getContext("2d").drawImage(cameraVideo,0,0);
+
+ canvas.toBlob(blob=>{
+  if(!blob) {
+   statusText.textContent="Could not capture image. Try again.";
+   return;
+  }
+  handleFile(new File([blob],"fynova-camera.png",{type:"image/png"}));
+  stopCamera();
+  previewWrap.scrollIntoView({behavior:"smooth",block:"center"});
+ },"image/png");
+});
+
+/* ==========================================
+   IMAGE UPLOAD
 ========================================== */
 
 function handleFile(file) {
-  if (!file || !file.type.startsWith("image/")) {
-    statusText.textContent = "Please select a valid image file.";
-    return;
-  }
+ if(!file || !file.type.startsWith("image/")) {
+  statusText.textContent="Please select a valid image file.";
+  return;
+ }
 
-  selectedImage = file;
-  const reader = new FileReader();
+ stopCamera();
+ selectedImage=file;
+ result.style.display="none";
 
-  reader.onload = function(event) {
-    preview.src = event.target.result;
-    previewWrap.style.display = "block";
-    result.style.display = "none";
-    analyseBtn.disabled = false;
-    statusText.textContent = "Image ready. Click Analyse Food.";
+ const reader=new FileReader();
+ reader.onload=event=>{
+  preview.onload=()=>{
+   previewWrap.style.display="block";
+   analyseBtn.disabled=false;
+   statusText.textContent="Image ready. Click Analyse Food.";
   };
-
-  reader.readAsDataURL(file);
+  preview.src=event.target.result;
+ };
+ reader.readAsDataURL(file);
 }
 
-fileInput.addEventListener("change",function(event) {
-  handleFile(event.target.files[0]);
+fileInput.addEventListener("change",event=>{
+ handleFile(event.target.files[0]);
 });
 
-dropArea.addEventListener("dragover",function(event) {
-  event.preventDefault();
-  dropArea.classList.add("drag");
+dropArea.addEventListener("dragover",event=>{
+ event.preventDefault();
+ dropArea.classList.add("drag");
 });
 
-dropArea.addEventListener("dragleave",function() {
-  dropArea.classList.remove("drag");
+dropArea.addEventListener("dragleave",()=>{
+ dropArea.classList.remove("drag");
 });
 
-dropArea.addEventListener("drop",function(event) {
-  event.preventDefault();
-  dropArea.classList.remove("drag");
-  handleFile(event.dataTransfer.files[0]);
+dropArea.addEventListener("drop",event=>{
+ event.preventDefault();
+ dropArea.classList.remove("drag");
+ handleFile(event.dataTransfer.files[0]);
 });
 
-resetBtn.addEventListener("click",function() {
-  selectedImage = null;
-  fileInput.value = "";
-  preview.src = "";
-  previewWrap.style.display = "none";
-  result.style.display = "none";
-  statusText.textContent = "Upload another food image to begin.";
-});
-
-/* ==========================================
-   FOOD ANALYSIS
-========================================== */
-
-  captureBtn.addEventListener("click", async function () {
-  if (!cameraStream) return;
-
-  const canvas = document.createElement("canvas");
-  canvas.width = cameraVideo.videoWidth;
-  canvas.height = cameraVideo.videoHeight;
-
-  const context = canvas.getContext("2d");
-  context.drawImage(cameraVideo, 0, 0);
-
-  const imageData = canvas.toDataURL("image/png");
-
-  preview.onload = function () {
-    selectedImage = imageData;
-    previewWrap.style.display = "block";
-    cameraArea.style.display = "none";
-
-    if (cameraStream) {
-      cameraStream.getTracks().forEach(track => track.stop());
-      cameraStream = null;
-    }
-
-    analyseBtn.click();
-  };
-
-  preview.src = imageData;
-});
-analyseBtn.addEventListener("click",async function() {
-  if (!selectedImage) {
-    statusText.textContent = "Please upload an image first.";
-    return;
-  }
-
-  try {
-    analyseBtn.disabled = true;
-    result.style.display = "none";
-    statusText.textContent = "Analysing your food image...";
-
-    await loadModel();
-
-    const predictions = await model.predict(preview);
-    predictions.sort((a,b) => b.probability - a.probability);
-
-    const top = predictions[0];
-
-    /* Normalise predicted class name */
-    const key = top.className
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z]/g,"");
-
-    console.log("Predicted class:",top.className);
-    console.log("Normalised food key:",key);
-    console.log("Food data:",foods[key]);
-    console.log("Detailed profile:",detailedFoods[key]);
-
-    const food = foods[key];
-
-    if (!food || !detailedFoods[key]) {
-      statusText.textContent =
-        "The model prediction did not match the food library. Please try another image.";
-      console.error("Missing food profile for:",key);
-      return;
-    }
-
-    const percentage = (top.probability * 100).toFixed(1);
-
-    document.getElementById("foodEmoji").textContent = food.emoji;
-    document.getElementById("foodName").textContent = food.name;
-    document.getElementById("confidence").textContent =
-      "AI Prediction Confidence: " + percentage + "%";
-
-    document.getElementById("foodDescription").textContent =
-      food.description;
-
-    document.getElementById("basicStats").innerHTML = `
-      <div class="stat">
-        <strong>${food.calories}</strong>
-        <span>Calories (kcal)</span>
-      </div>
-      <div class="stat">
-        <strong>${food.carbs}g</strong>
-        <span>Carbohydrates</span>
-      </div>
-      <div class="stat">
-        <strong>${food.protein}g</strong>
-        <span>Protein</span>
-      </div>
-      <div class="stat">
-        <strong>${food.fibre}g</strong>
-        <span>Fibre</span>
-      </div>
-    `;
-
-    /* THIS LINE DISPLAYS ALL 12 DETAILED SECTIONS */
-    document.getElementById("detailedProfile").innerHTML =
-      buildDetailedProfile(food,key);
-
-    result.style.display = "block";
-    statusText.textContent = "Analysis complete! Explore your food profile below.";
-
-    result.scrollIntoView({behavior:"smooth",block:"start"});
-
-  } catch(error) {
-    console.error("Analysis error:",error);
-    statusText.textContent =
-      "Something went wrong during analysis. Please refresh and try again.";
-  } finally {
-    analyseBtn.disabled = false;
-  }
+resetBtn.addEventListener("click",()=>{
+ selectedImage=null;
+ fileInput.value="";
+ preview.src="";
+ previewWrap.style.display="none";
+ result.style.display="none";
+ statusText.textContent="Upload another food image to begin.";
 });
 
 /* ==========================================
-   BUILD FOOD LIBRARY
+   NUTRITION VISUALS
 ========================================== */
+
+function buildNutritionVisual(food) {
+ const values=[
+  ["Carbohydrates",food.carbs,100,"var(--cyan)"],
+  ["Protein",food.protein,30,"var(--purple)"],
+  ["Fat",food.fat,30,"var(--pink)"],
+  ["Fibre",food.fibre,30,"var(--lime)"]
+ ];
+
+ document.getElementById("nutritionVisual").innerHTML=values.map(item=>`
+  <div class="nutrient-card">
+   <div class="nutrient-line">
+    <span>${item[0]}</span>
+    <strong>${item[1]} g</strong>
+   </div>
+   <div class="nutrient-track">
+    <div class="nutrient-fill" style="background:${item[3]}" data-width="${Math.min(item[1]/item[2]*100,100)}%"></div>
+   </div>
+  </div>
+ `).join("");
+
+ requestAnimationFrame(()=>{
+  document.querySelectorAll(".nutrient-fill").forEach(bar=>{
+   bar.style.width=bar.dataset.width;
+  });
+ });
+}
+
+/* ==========================================
+   AI FOOD ANALYSIS
+========================================== */
+
+analyseBtn.addEventListener("click",async()=>{
+ if(!selectedImage) {
+  statusText.textContent="Please choose an image first.";
+  return;
+ }
+
+ try {
+  analyseBtn.disabled=true;
+  result.style.display="none";
+  statusText.textContent="✦ FYNOVA is analysing your food...";
+
+  await loadModel();
+
+  const predictions=await model.predict(preview);
+  predictions.sort((a,b)=>b.probability-a.probability);
+
+  const top=predictions[0];
+  const key=top.className.trim().toLowerCase().replace(/[^a-z]/g,"");
+  const food=foods[key];
+
+  console.log("Prediction:",top.className,top.probability);
+
+  if(!food || !detailedFoods[key]) {
+   statusText.textContent="Food profile unavailable. Please try another image.";
+   return;
+  }
+
+  const percentage=(top.probability*100).toFixed(1);
+
+  document.getElementById("foodEmoji").textContent=food.emoji;
+  document.getElementById("foodName").textContent=food.name;
+  document.getElementById("confidence").textContent=
+   "AI Prediction Confidence: "+percentage+"%";
+  document.getElementById("confidenceFill").style.width=percentage+"%";
+  document.getElementById("foodDescription").textContent=food.description;
+
+  document.getElementById("basicStats").innerHTML=`
+   <div class="stat"><strong>${food.calories}</strong><span>Calories (kcal)</span></div>
+   <div class="stat"><strong>${food.carbs}g</strong><span>Carbohydrates</span></div>
+   <div class="stat"><strong>${food.protein}g</strong><span>Protein</span></div>
+   <div class="stat"><strong>${food.fibre}g</strong><span>Fibre</span></div>
+  `;
+
+  buildNutritionVisual(food);
+
+  document.getElementById("detailedProfile").innerHTML=
+   buildDetailedProfile(food,key);
+
+  result.style.display="block";
+  statusText.textContent="✦ Analysis complete! Explore your food profile below.";
+
+  result.scrollIntoView({behavior:"smooth",block:"start"});
+
+ } catch(error) {
+  console.error("Analysis error:",error);
+  statusText.textContent="Analysis failed. Please refresh and try again.";
+ } finally {
+  analyseBtn.disabled=false;
+ }
+});
+
+/* ==========================================
+   INTERACTIVE FOOD LIBRARY
+========================================== */
+
+let currentFilter="all";
 
 function buildFoodLibrary() {
-  const library = document.getElementById("foodLibrary");
+ const library=document.getElementById("foodLibrary");
+ const search=document.getElementById("foodSearch").value.trim().toLowerCase();
 
-  library.innerHTML = Object.keys(foods).map(key => {
-    const food = foods[key];
+ const filtered=Object.keys(foods).filter(key=>{
+  const food=foods[key];
+  const matchesSearch=food.name.toLowerCase().includes(search);
+  const matchesFilter=
+   currentFilter==="all" ||
+   (currentFilter==="fruit" && fruitFoods.includes(key)) ||
+   (currentFilter==="vegetable" && vegetableFoods.includes(key));
 
-    return `
-      <div class="food-card">
-        <div class="emoji">${food.emoji}</div>
-        <h3>${food.name}</h3>
-        <p>${food.description}</p>
-        <p class="benefit">${food.benefit}</p>
-      </div>
-    `;
+  return matchesSearch && matchesFilter;
+ });
+
+ if(filtered.length===0) {
+  library.innerHTML='<div class="info-card wide"><h3>No foods found</h3><p>Try searching for another food.</p></div>';
+ } else {
+  library.innerHTML=filtered.map(key=>{
+   const food=foods[key];
+   return `
+    <div class="food-card">
+     <div class="emoji">${food.emoji}</div>
+     <h3>${food.name}</h3>
+     <p>${food.description}</p>
+     <p class="benefit">${food.benefit}</p>
+     <p style="margin-top:10px;color:var(--pink)">✦ ${food.fun}</p>
+    </div>
+   `;
   }).join("");
+ }
+
+ document.getElementById("libraryCount").textContent=
+  `Showing ${filtered.length} of 12 foods`;
 }
+
+document.getElementById("foodSearch").addEventListener("input",buildFoodLibrary);
+
+document.querySelectorAll(".filter-btn").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".filter-btn").forEach(btn=>btn.classList.remove("active"));
+  button.classList.add("active");
+  currentFilter=button.dataset.filter;
+  buildFoodLibrary();
+ });
+});
+
+/* ==========================================
+   SCROLL ANIMATIONS
+========================================== */
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting) {
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(element=>observer.observe(element));
+
+/* ==========================================
+   INITIALISE WEBSITE
+========================================== */
 
 buildFoodLibrary();
 loadModel();
-</script>
 
+</script>
 </body>
 </html>
