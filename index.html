@@ -118,6 +118,149 @@ section {padding:75px 0}
   color:var(--cyan);font-weight:700;font-size:13px;
 }
 #fileInput {display:none}
+/* ==========================================
+   FYNOVA LIVE WEBCAM — NEON THEME
+========================================== */
+
+.camera-panel {
+  margin-top:22px;
+  padding:25px;
+  background:linear-gradient(145deg,#11131b,#171a25);
+  border:1px solid rgba(67,232,255,.18);
+  border-radius:20px;
+  position:relative;
+  overflow:hidden;
+}
+
+.camera-panel::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:12%;
+  width:76%;
+  height:1px;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    #43e8ff,
+    #b58aff,
+    #ff76b7,
+    transparent
+  );
+}
+
+.camera-panel h3 {
+  font-family:'Exo 2',sans-serif;
+  font-size:21px;
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:8px;
+}
+
+.camera-panel p {
+  color:var(--muted);
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.camera-video-wrap {
+  display:none;
+  max-width:520px;
+  margin:20px auto;
+  padding:5px;
+  border-radius:17px;
+  background:linear-gradient(
+    135deg,
+    var(--cyan),
+    var(--purple),
+    var(--pink)
+  );
+  box-shadow:0 0 25px rgba(67,232,255,.12);
+}
+
+#cameraVideo {
+  display:block;
+  width:100%;
+  max-height:330px;
+  object-fit:cover;
+  border-radius:13px;
+  background:#08090d;
+}
+
+.camera-buttons {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:18px 0;
+}
+
+.camera-btn {
+  padding:11px 20px;
+  border-radius:30px;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.25s ease;
+}
+
+.camera-btn:hover:not(:disabled) {
+  transform:translateY(-2px);
+  box-shadow:0 0 16px rgba(181,138,255,.2);
+  border-color:var(--purple);
+}
+
+.camera-btn.start {
+  background:linear-gradient(110deg,var(--cyan),var(--purple));
+  color:#08090d;
+  border:0;
+}
+
+.camera-btn.capture {
+  background:linear-gradient(110deg,var(--purple),var(--pink));
+  color:#08090d;
+  border:0;
+}
+
+.camera-btn:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.camera-divider {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:20px 0;
+  color:var(--purple);
+  font-family:'Exo 2',sans-serif;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+}
+
+.camera-divider::before,
+.camera-divider::after {
+  content:"";
+  flex:1;
+  height:1px;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(181,138,255,.4)
+  );
+}
+
+#cameraStatus {
+  color:var(--cyan);
+  font-size:12px;
+  margin-top:12px;
+}                  
 #previewWrap {display:none;text-align:center;margin-top:22px}
 #preview {
   max-width:100%;max-height:330px;border-radius:16px;
@@ -261,6 +404,71 @@ footer strong {color:var(--cyan);letter-spacing:2px}
         <input type="file" id="fileInput" accept="image/*">
       </div>
 
+      <!-- ==========================================
+     FYNOVA LIVE FOOD SCANNER
+========================================== -->
+
+<div class="camera-panel">
+
+  <h3>📷 Live Food Scanner</h3>
+
+  <p>
+    Use your device camera to capture a food image
+    and let FYNOVA recognise it.
+  </p>
+
+  <div class="camera-video-wrap" id="cameraVideoWrap">
+    <video
+      id="cameraVideo"
+      autoplay
+      playsinline
+      muted>
+    </video>
+  </div>
+
+  <div class="camera-buttons">
+
+    <button
+      class="camera-btn start"
+      id="startCameraBtn"
+      type="button">
+      ◉ Start Webcam
+    </button>
+
+    <button
+      class="camera-btn capture"
+      id="captureBtn"
+      type="button"
+      disabled>
+      📸 Capture Food
+    </button>
+
+    <button
+      class="camera-btn"
+      id="stopCameraBtn"
+      type="button"
+      style="display:none">
+      Stop Camera
+    </button>
+
+  </div>
+
+  <p id="cameraStatus">
+    Camera is currently off.
+  </p>
+
+  <div class="camera-divider">
+    OR
+  </div>
+
+  <p>
+    Already have a food picture? Upload it using
+    the option above.
+  </p>
+
+</div>
+
+<canvas id="cameraCanvas" style="display:none"></canvas>
       <div id="previewWrap">
         <img id="preview" alt="Selected food image">
         <div class="action-row">
@@ -355,7 +563,22 @@ const resetBtn = document.getElementById("resetBtn");
 const statusText = document.getElementById("status");
 const result = document.getElementById("result");
 const dropArea = document.getElementById("dropArea");
+/* ==========================================
+   WEBCAM ELEMENTS
+========================================== */
 
+const cameraVideo = document.getElementById("cameraVideo");
+const cameraCanvas = document.getElementById("cameraCanvas");
+const cameraVideoWrap = document.getElementById("cameraVideoWrap");
+
+const startCameraBtn = document.getElementById("startCameraBtn");
+const captureBtn = document.getElementById("captureBtn");
+const stopCameraBtn = document.getElementById("stopCameraBtn");
+const cameraStatus = document.getElementById("cameraStatus");
+
+let cameraStream = null;
+let capturedImageURL = null;
+  
 /* ==========================================
    FOOD DATABASE
    Nutrition values are approximate per 100g.
@@ -747,7 +970,7 @@ function handleFile(file) {
     statusText.textContent = "Please select a valid image file.";
     return;
   }
-
+  stopCamera()
   selectedImage = file;
   const reader = new FileReader();
 
@@ -780,8 +1003,179 @@ dropArea.addEventListener("drop",function(event) {
   dropArea.classList.remove("drag");
   handleFile(event.dataTransfer.files[0]);
 });
+/* ==========================================
+   START WEBCAM
+========================================== */
 
-resetBtn.addEventListener("click",function() {
+async function startCamera() {
+  try {
+
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia) {
+      throw new Error("Camera is not supported by this browser.");
+    }
+
+    cameraStatus.textContent =
+      "Requesting camera permission...";
+
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: { ideal: "environment" }
+      },
+      audio: false
+    });
+
+    cameraVideo.srcObject = cameraStream;
+
+    await cameraVideo.play();
+
+    cameraVideoWrap.style.display = "block";
+
+    startCameraBtn.disabled = true;
+    captureBtn.disabled = false;
+
+    stopCameraBtn.style.display = "inline-block";
+
+    cameraStatus.textContent =
+      "Camera is live! Position your food and capture it.";
+
+  } catch(error) {
+
+    console.error("Camera error:",error);
+
+    stopCamera();
+
+    cameraStatus.textContent =
+      "Unable to access camera. Please check camera permissions.";
+
+  }
+}
+
+/* ==========================================
+   STOP WEBCAM
+========================================== */
+
+function stopCamera() {
+
+  if (cameraStream) {
+
+    cameraStream.getTracks().forEach(track => {
+      track.stop();
+    });
+
+    cameraStream = null;
+  }
+
+  cameraVideo.srcObject = null;
+
+  cameraVideoWrap.style.display = "none";
+
+  startCameraBtn.disabled = false;
+  captureBtn.disabled = true;
+
+  stopCameraBtn.style.display = "none";
+
+  cameraStatus.textContent =
+    "Camera is currently off.";
+}
+
+/* ==========================================
+   CAPTURE FOOD IMAGE
+========================================== */
+
+function captureFoodImage() {
+
+  if (!cameraStream || !cameraVideo.videoWidth) {
+
+    cameraStatus.textContent =
+      "Please start the camera first.";
+
+    return;
+  }
+
+  cameraCanvas.width = cameraVideo.videoWidth;
+  cameraCanvas.height = cameraVideo.videoHeight;
+
+  const context = cameraCanvas.getContext("2d");
+
+  context.drawImage(
+    cameraVideo,
+    0,
+    0,
+    cameraCanvas.width,
+    cameraCanvas.height
+  );
+
+  cameraCanvas.toBlob(function(blob) {
+
+    if (!blob) {
+
+      cameraStatus.textContent =
+        "Image capture failed. Please try again.";
+
+      return;
+    }
+
+    if (capturedImageURL) {
+      URL.revokeObjectURL(capturedImageURL);
+    }
+
+    capturedImageURL = URL.createObjectURL(blob);
+
+    selectedImage = blob;
+
+    preview.src = capturedImageURL;
+
+    preview.onload = function() {
+
+      previewWrap.style.display = "block";
+
+      result.style.display = "none";
+
+      analyseBtn.disabled = false;
+
+      cameraStatus.textContent =
+        "Food captured successfully!";
+
+      statusText.textContent =
+        "Camera image ready. Click Analyse Food.";
+
+      previewWrap.scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+      });
+
+    };
+
+  }, "image/jpeg", 0.92);
+}
+
+/* ==========================================
+   WEBCAM BUTTON EVENTS
+========================================== */
+
+startCameraBtn.addEventListener(
+  "click",
+  startCamera
+);
+
+captureBtn.addEventListener(
+  "click",
+  captureFoodImage
+);
+
+stopCameraBtn.addEventListener(
+  "click",
+  stopCamera
+); 
+  
+resetBtn.addEventListener("click",function() 
+  stopCamera();
+
+if (capturedImageURL) {
+  URL.revokeObjectURL(capturedImageURL);
+  capturedImageURL = null;
+}                        
   selectedImage = null;
   fileInput.value = "";
   preview.src = "";
