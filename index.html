@@ -1063,7 +1063,8 @@ async function loadModel() {
  if(model) return model;
  if(modelLoading) return modelLoading;
 
- statusText.textContent="Loading FYNOVA AI model...";
+ statusText.classList.add("loading");
+statusText.textContent="FYNOVA is analysing your food...";
 
  modelLoading=tmImage.load(
   MODEL_URL+"model.json",
